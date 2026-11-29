@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /autopost/
+Disallow: /tools/
+Disallow: /store-listings/
+Disallow: /*.py$
 
 Sitemap: https://gifsticker.me/sitemap.xml
