@@ -1,0 +1,47 @@
+All sounds: BigSoundBank.com (Joseph Sardin), CC0 public domain. Trimmed to 5s, normalized.
+laugh_laughter.m4a  <-  Laughter  bigsoundbank.com sound #0490
+laugh_strident_laughter.m4a  <-  Strident Laughter  bigsoundbank.com sound #0489
+laugh_children_laughter.m4a  <-  Laughter of Children  bigsoundbank.com sound #1660
+laugh_baby_laugh.m4a  <-  Laughing Boy of 16 Months  bigsoundbank.com sound #0980
+laugh_baby_amused.m4a  <-  Baby amused  bigsoundbank.com sound #0232
+laugh_evil_laugh.m4a  <-  Horrible Laugh  bigsoundbank.com sound #0475
+laugh_crazy_laugh.m4a  <-  Delirious Laughter  bigsoundbank.com sound #2093
+laugh_ho_ho_ho.m4a  <-  Santa Claus, Oh Oh Oh  bigsoundbank.com sound #2074
+applause_applause.m4a  <-  Applause  bigsoundbank.com sound #2363
+applause_applause_big.m4a  <-  Applause: 150 People  bigsoundbank.com sound #0019
+applause_cheer_teens.m4a  <-  Shouts and Applauses of Teens  bigsoundbank.com sound #0236
+applause_applause_40.m4a  <-  Applause from 40 People  bigsoundbank.com sound #3523
+applause_applause_bar.m4a  <-  Applause Concert Bar  bigsoundbank.com sound #2479
+surprise_drum_roll.m4a  <-  Drum Roll 1 L  bigsoundbank.com sound #2402
+surprise_drum_roll_short.m4a  <-  Drum roll 3 S  bigsoundbank.com sound #2406
+surprise_ba_dum_tss.m4a  <-  Battery Joke  bigsoundbank.com sound #0433
+surprise_ba_dum_tss2.m4a  <-  Battery joke  bigsoundbank.com sound #2410
+surprise_wow.m4a  <-  Surprise Exclamation  bigsoundbank.com sound #3534
+surprise_idea.m4a  <-  Idea  bigsoundbank.com sound #1398
+surprise_idea2.m4a  <-  Idea  bigsoundbank.com sound #1399
+funny_boing.m4a  <-  Boing cartoon  bigsoundbank.com sound #2277
+funny_boing2.m4a  <-  Boing Cartoon  bigsoundbank.com sound #2278
+funny_boing3.m4a  <-  Boing Cartoon  bigsoundbank.com sound #2284
+funny_bubbles.m4a  <-  Bubbles Burst  bigsoundbank.com sound #1074
+funny_whoosh.m4a  <-  Whoosh  bigsoundbank.com sound #1795
+funny_whoosh2.m4a  <-  Whoosh  bigsoundbank.com sound #1796
+funny_slap.m4a  <-  Slaps  bigsoundbank.com sound #0597
+funny_fart.m4a  <-  Flatulence  bigsoundbank.com sound #0111
+funny_burp.m4a  <-  Burp  bigsoundbank.com sound #1709
+funny_burps.m4a  <-  Burps  bigsoundbank.com sound #0242
+funny_snore.m4a  <-  Man Snoring  bigsoundbank.com sound #0170
+funny_yawn.m4a  <-  Yawn  bigsoundbank.com sound #1406
+funny_sneeze.m4a  <-  A man sneezing  bigsoundbank.com sound #0609
+love_kiss.m4a  <-  Kiss  bigsoundbank.com sound #2196
+love_kiss2.m4a  <-  Kiss  bigsoundbank.com sound #2201
+love_kisses.m4a  <-  Kisses  bigsoundbank.com sound #0178
+party_happy_birthday.m4a  <-  Happy Birthday  bigsoundbank.com sound #2194
+party_party_horn.m4a  <-  Party horn  bigsoundbank.com sound #1555
+party_bells.m4a  <-  Bells of Santa Claus  bigsoundbank.com sound #1124
+party_counter_bell.m4a  <-  Counter Bell  bigsoundbank.com sound #2531
+party_cash.m4a  <-  Beep of a Cash Register  bigsoundbank.com sound #1417
+animals_meow.m4a  <-  Meow Cat  bigsoundbank.com sound #1890
+animals_meow_small.m4a  <-  Little Meow of a Cat  bigsoundbank.com sound #0494
+animals_purr.m4a  <-  Cat Purr  bigsoundbank.com sound #0436
+animals_dog_bark.m4a  <-  Barking Dog  bigsoundbank.com sound #2954
+cry_baby_cry.m4a  <-  Crying Baby  bigsoundbank.com sound #0233

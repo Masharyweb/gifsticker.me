@@ -1,0 +1,516 @@
+{
+ "v": 1,
+ "base": "https://gifsticker.me/sounds/",
+ "cats": [
+  {
+   "id": "laugh",
+   "emoji": "😂",
+   "ar": "ضحك",
+   "en": "Laugh"
+  },
+  {
+   "id": "applause",
+   "emoji": "👏",
+   "ar": "تصفيق",
+   "en": "Applause"
+  },
+  {
+   "id": "surprise",
+   "emoji": "🥁",
+   "ar": "مفاجأة",
+   "en": "Surprise"
+  },
+  {
+   "id": "funny",
+   "emoji": "🤪",
+   "ar": "مضحك",
+   "en": "Funny"
+  },
+  {
+   "id": "love",
+   "emoji": "💋",
+   "ar": "حب",
+   "en": "Love"
+  },
+  {
+   "id": "party",
+   "emoji": "🎉",
+   "ar": "مناسبات",
+   "en": "Party"
+  },
+  {
+   "id": "animals",
+   "emoji": "🐱",
+   "ar": "حيوانات",
+   "en": "Animals"
+  },
+  {
+   "id": "cry",
+   "emoji": "😢",
+   "ar": "بكاء",
+   "en": "Cry"
+  }
+ ],
+ "sounds": [
+  {
+   "id": "laugh_laughter",
+   "cat": "laugh",
+   "ar": "ضحكة",
+   "en": "Laughter",
+   "file": "laugh_laughter.m4a",
+   "ms": 5000,
+   "src": "https://bigsoundbank.com/0490",
+   "license": "CC0"
+  },
+  {
+   "id": "laugh_strident_laughter",
+   "cat": "laugh",
+   "ar": "ضحكة عالية",
+   "en": "Strident Laughter",
+   "file": "laugh_strident_laughter.m4a",
+   "ms": 5000,
+   "src": "https://bigsoundbank.com/0489",
+   "license": "CC0"
+  },
+  {
+   "id": "laugh_children_laughter",
+   "cat": "laugh",
+   "ar": "ضحك أطفال",
+   "en": "Laughter of Children",
+   "file": "laugh_children_laughter.m4a",
+   "ms": 4800,
+   "src": "https://bigsoundbank.com/1660",
+   "license": "CC0"
+  },
+  {
+   "id": "laugh_baby_laugh",
+   "cat": "laugh",
+   "ar": "ضحكة رضيع",
+   "en": "Laughing Boy of 16 Months",
+   "file": "laugh_baby_laugh.m4a",
+   "ms": 5000,
+   "src": "https://bigsoundbank.com/0980",
+   "license": "CC0"
+  },
+  {
+   "id": "laugh_baby_amused",
+   "cat": "laugh",
+   "ar": "رضيع مبسوط",
+   "en": "Baby amused",
+   "file": "laugh_baby_amused.m4a",
+   "ms": 5000,
+   "src": "https://bigsoundbank.com/0232",
+   "license": "CC0"
+  },
+  {
+   "id": "laugh_evil_laugh",
+   "cat": "laugh",
+   "ar": "ضحكة شريرة",
+   "en": "Horrible Laugh",
+   "file": "laugh_evil_laugh.m4a",
+   "ms": 4400,
+   "src": "https://bigsoundbank.com/0475",
+   "license": "CC0"
+  },
+  {
+   "id": "laugh_crazy_laugh",
+   "cat": "laugh",
+   "ar": "ضحكة مجنونة",
+   "en": "Delirious Laughter",
+   "file": "laugh_crazy_laugh.m4a",
+   "ms": 3800,
+   "src": "https://bigsoundbank.com/2093",
+   "license": "CC0"
+  },
+  {
+   "id": "laugh_ho_ho_ho",
+   "cat": "laugh",
+   "ar": "هو هو هو",
+   "en": "Santa Claus, Oh Oh Oh",
+   "file": "laugh_ho_ho_ho.m4a",
+   "ms": 1547,
+   "src": "https://bigsoundbank.com/2074",
+   "license": "CC0"
+  },
+  {
+   "id": "applause_applause",
+   "cat": "applause",
+   "ar": "تصفيق",
+   "en": "Applause",
+   "file": "applause_applause.m4a",
+   "ms": 5000,
+   "src": "https://bigsoundbank.com/2363",
+   "license": "CC0"
+  },
+  {
+   "id": "applause_applause_big",
+   "cat": "applause",
+   "ar": "تصفيق جمهور",
+   "en": "Applause: 150 People",
+   "file": "applause_applause_big.m4a",
+   "ms": 5000,
+   "src": "https://bigsoundbank.com/0019",
+   "license": "CC0"
+  },
+  {
+   "id": "applause_cheer_teens",
+   "cat": "applause",
+   "ar": "تشجيع",
+   "en": "Shouts and Applauses of Teens",
+   "file": "applause_cheer_teens.m4a",
+   "ms": 4300,
+   "src": "https://bigsoundbank.com/0236",
+   "license": "CC0"
+  },
+  {
+   "id": "applause_applause_40",
+   "cat": "applause",
+   "ar": "تصفيق حار",
+   "en": "Applause from 40 People",
+   "file": "applause_applause_40.m4a",
+   "ms": 5000,
+   "src": "https://bigsoundbank.com/3523",
+   "license": "CC0"
+  },
+  {
+   "id": "applause_applause_bar",
+   "cat": "applause",
+   "ar": "تصفيق حفلة",
+   "en": "Applause Concert Bar",
+   "file": "applause_applause_bar.m4a",
+   "ms": 5000,
+   "src": "https://bigsoundbank.com/2479",
+   "license": "CC0"
+  },
+  {
+   "id": "surprise_drum_roll",
+   "cat": "surprise",
+   "ar": "قرع طبول",
+   "en": "Drum Roll 1 L",
+   "file": "surprise_drum_roll.m4a",
+   "ms": 5000,
+   "src": "https://bigsoundbank.com/2402",
+   "license": "CC0"
+  },
+  {
+   "id": "surprise_drum_roll_short",
+   "cat": "surprise",
+   "ar": "طبول قصيرة",
+   "en": "Drum roll 3 S",
+   "file": "surprise_drum_roll_short.m4a",
+   "ms": 2990,
+   "src": "https://bigsoundbank.com/2406",
+   "license": "CC0"
+  },
+  {
+   "id": "surprise_ba_dum_tss",
+   "cat": "surprise",
+   "ar": "با دم تس",
+   "en": "Battery Joke",
+   "file": "surprise_ba_dum_tss.m4a",
+   "ms": 5000,
+   "src": "https://bigsoundbank.com/0433",
+   "license": "CC0"
+  },
+  {
+   "id": "surprise_ba_dum_tss2",
+   "cat": "surprise",
+   "ar": "با دم تس 2",
+   "en": "Battery joke",
+   "file": "surprise_ba_dum_tss2.m4a",
+   "ms": 4000,
+   "src": "https://bigsoundbank.com/2410",
+   "license": "CC0"
+  },
+  {
+   "id": "surprise_wow",
+   "cat": "surprise",
+   "ar": "واو!",
+   "en": "Surprise Exclamation",
+   "file": "surprise_wow.m4a",
+   "ms": 2623,
+   "src": "https://bigsoundbank.com/3534",
+   "license": "CC0"
+  },
+  {
+   "id": "surprise_idea",
+   "cat": "surprise",
+   "ar": "فكرة",
+   "en": "Idea",
+   "file": "surprise_idea.m4a",
+   "ms": 3300,
+   "src": "https://bigsoundbank.com/1398",
+   "license": "CC0"
+  },
+  {
+   "id": "surprise_idea2",
+   "cat": "surprise",
+   "ar": "فكرة 2",
+   "en": "Idea",
+   "file": "surprise_idea2.m4a",
+   "ms": 3700,
+   "src": "https://bigsoundbank.com/1399",
+   "license": "CC0"
+  },
+  {
+   "id": "funny_boing",
+   "cat": "funny",
+   "ar": "بوينغ",
+   "en": "Boing cartoon",
+   "file": "funny_boing.m4a",
+   "ms": 2509,
+   "src": "https://bigsoundbank.com/2277",
+   "license": "CC0"
+  },
+  {
+   "id": "funny_boing2",
+   "cat": "funny",
+   "ar": "بوينغ 2",
+   "en": "Boing Cartoon",
+   "file": "funny_boing2.m4a",
+   "ms": 1876,
+   "src": "https://bigsoundbank.com/2278",
+   "license": "CC0"
+  },
+  {
+   "id": "funny_boing3",
+   "cat": "funny",
+   "ar": "بوينغ 3",
+   "en": "Boing Cartoon",
+   "file": "funny_boing3.m4a",
+   "ms": 1178,
+   "src": "https://bigsoundbank.com/2284",
+   "license": "CC0"
+  },
+  {
+   "id": "funny_bubbles",
+   "cat": "funny",
+   "ar": "فقاعات",
+   "en": "Bubbles Burst",
+   "file": "funny_bubbles.m4a",
+   "ms": 5000,
+   "src": "https://bigsoundbank.com/1074",
+   "license": "CC0"
+  },
+  {
+   "id": "funny_whoosh",
+   "cat": "funny",
+   "ar": "ووش",
+   "en": "Whoosh",
+   "file": "funny_whoosh.m4a",
+   "ms": 800,
+   "src": "https://bigsoundbank.com/1795",
+   "license": "CC0"
+  },
+  {
+   "id": "funny_whoosh2",
+   "cat": "funny",
+   "ar": "ووش 2",
+   "en": "Whoosh",
+   "file": "funny_whoosh2.m4a",
+   "ms": 862,
+   "src": "https://bigsoundbank.com/1796",
+   "license": "CC0"
+  },
+  {
+   "id": "funny_slap",
+   "cat": "funny",
+   "ar": "كفوف",
+   "en": "Slaps",
+   "file": "funny_slap.m4a",
+   "ms": 5000,
+   "src": "https://bigsoundbank.com/0597",
+   "license": "CC0"
+  },
+  {
+   "id": "funny_fart",
+   "cat": "funny",
+   "ar": "ضراط",
+   "en": "Flatulence",
+   "file": "funny_fart.m4a",
+   "ms": 1496,
+   "src": "https://bigsoundbank.com/0111",
+   "license": "CC0"
+  },
+  {
+   "id": "funny_burp",
+   "cat": "funny",
+   "ar": "تكريعة",
+   "en": "Burp",
+   "file": "funny_burp.m4a",
+   "ms": 419,
+   "src": "https://bigsoundbank.com/1709",
+   "license": "CC0"
+  },
+  {
+   "id": "funny_burps",
+   "cat": "funny",
+   "ar": "تكريع",
+   "en": "Burps",
+   "file": "funny_burps.m4a",
+   "ms": 3700,
+   "src": "https://bigsoundbank.com/0242",
+   "license": "CC0"
+  },
+  {
+   "id": "funny_snore",
+   "cat": "funny",
+   "ar": "شخير",
+   "en": "Man Snoring",
+   "file": "funny_snore.m4a",
+   "ms": 5000,
+   "src": "https://bigsoundbank.com/0170",
+   "license": "CC0"
+  },
+  {
+   "id": "funny_yawn",
+   "cat": "funny",
+   "ar": "تثاؤب",
+   "en": "Yawn",
+   "file": "funny_yawn.m4a",
+   "ms": 5000,
+   "src": "https://bigsoundbank.com/1406",
+   "license": "CC0"
+  },
+  {
+   "id": "funny_sneeze",
+   "cat": "funny",
+   "ar": "عطسة",
+   "en": "A man sneezing",
+   "file": "funny_sneeze.m4a",
+   "ms": 5000,
+   "src": "https://bigsoundbank.com/0609",
+   "license": "CC0"
+  },
+  {
+   "id": "love_kiss",
+   "cat": "love",
+   "ar": "بوسة",
+   "en": "Kiss",
+   "file": "love_kiss.m4a",
+   "ms": 226,
+   "src": "https://bigsoundbank.com/2196",
+   "license": "CC0"
+  },
+  {
+   "id": "love_kiss2",
+   "cat": "love",
+   "ar": "بوسة 2",
+   "en": "Kiss",
+   "file": "love_kiss2.m4a",
+   "ms": 223,
+   "src": "https://bigsoundbank.com/2201",
+   "license": "CC0"
+  },
+  {
+   "id": "love_kisses",
+   "cat": "love",
+   "ar": "بوسات",
+   "en": "Kisses",
+   "file": "love_kisses.m4a",
+   "ms": 5000,
+   "src": "https://bigsoundbank.com/0178",
+   "license": "CC0"
+  },
+  {
+   "id": "party_happy_birthday",
+   "cat": "party",
+   "ar": "عيد ميلاد سعيد",
+   "en": "Happy Birthday",
+   "file": "party_happy_birthday.m4a",
+   "ms": 5000,
+   "src": "https://bigsoundbank.com/2194",
+   "license": "CC0"
+  },
+  {
+   "id": "party_party_horn",
+   "cat": "party",
+   "ar": "زمّارة حفلة",
+   "en": "Party horn",
+   "file": "party_party_horn.m4a",
+   "ms": 1293,
+   "src": "https://bigsoundbank.com/1555",
+   "license": "CC0"
+  },
+  {
+   "id": "party_bells",
+   "cat": "party",
+   "ar": "أجراس",
+   "en": "Bells of Santa Claus",
+   "file": "party_bells.m4a",
+   "ms": 5000,
+   "src": "https://bigsoundbank.com/1124",
+   "license": "CC0"
+  },
+  {
+   "id": "party_counter_bell",
+   "cat": "party",
+   "ar": "جرس",
+   "en": "Counter Bell",
+   "file": "party_counter_bell.m4a",
+   "ms": 5000,
+   "src": "https://bigsoundbank.com/2531",
+   "license": "CC0"
+  },
+  {
+   "id": "party_cash",
+   "cat": "party",
+   "ar": "كاشير",
+   "en": "Beep of a Cash Register",
+   "file": "party_cash.m4a",
+   "ms": 80,
+   "src": "https://bigsoundbank.com/1417",
+   "license": "CC0"
+  },
+  {
+   "id": "animals_meow",
+   "cat": "animals",
+   "ar": "مياو",
+   "en": "Meow Cat",
+   "file": "animals_meow.m4a",
+   "ms": 2271,
+   "src": "https://bigsoundbank.com/1890",
+   "license": "CC0"
+  },
+  {
+   "id": "animals_meow_small",
+   "cat": "animals",
+   "ar": "مياو صغير",
+   "en": "Little Meow of a Cat",
+   "file": "animals_meow_small.m4a",
+   "ms": 465,
+   "src": "https://bigsoundbank.com/0494",
+   "license": "CC0"
+  },
+  {
+   "id": "animals_purr",
+   "cat": "animals",
+   "ar": "خرخرة",
+   "en": "Cat Purr",
+   "file": "animals_purr.m4a",
+   "ms": 5000,
+   "src": "https://bigsoundbank.com/0436",
+   "license": "CC0"
+  },
+  {
+   "id": "animals_dog_bark",
+   "cat": "animals",
+   "ar": "نباح",
+   "en": "Barking Dog",
+   "file": "animals_dog_bark.m4a",
+   "ms": 5000,
+   "src": "https://bigsoundbank.com/2954",
+   "license": "CC0"
+  },
+  {
+   "id": "cry_baby_cry",
+   "cat": "cry",
+   "ar": "بكاء رضيع",
+   "en": "Crying Baby",
+   "file": "cry_baby_cry.m4a",
+   "ms": 5000,
+   "src": "https://bigsoundbank.com/0233",
+   "license": "CC0"
+  }
+ ]
+}
