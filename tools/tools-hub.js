@@ -70,5 +70,5 @@
     var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js'; s.onload = draw; document.head.appendChild(s);
   };
   // sticker maker
-  var sm = document.createElement('script'); sm.src = '/tools/sticker-maker.js?v=4'; sm.defer = true; document.head.appendChild(sm);
+  var sm = document.createElement('script'); sm.src = '/tools/sticker-maker.js?v=5'; sm.defer = true; document.head.appendChild(sm);
 })();
