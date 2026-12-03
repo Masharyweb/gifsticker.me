@@ -61,7 +61,7 @@
   ];
   var css = '#ftx{max-width:640px;margin:0 auto}#ftx .fb{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:18px}#ftx h3{margin:0 0 4px;font-size:20px}#ftx .s{margin:0 0 12px;color:var(--mut);font-size:14px}'
     + '#ftx textarea{width:100%;min-height:64px;border:1px solid var(--ln);border-radius:14px;padding:10px 12px;font-family:inherit;font-size:17px;background:var(--bg);color:var(--ink);resize:vertical}'
-    + '#ftx .ls{display:flex;flex-direction:column;gap:8px;margin-top:12px}#ftx .it{display:flex;align-items:center;gap:8px;border:1px solid var(--ln);border-radius:14px;padding:10px 12px;background:var(--bg)}'
+    + '#ftx .ls{display:flex;flex-direction:column;gap:10px;margin-top:12px}#ftx .gr{border:1px solid var(--ln);border-radius:16px;overflow:hidden;background:var(--card)}#ftx .gh{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;padding:0 14px;border:0;background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:16px;cursor:pointer}#ftx .gh i{font-style:normal;transition:transform .2s;color:var(--ac)}#ftx .gr.open .gh i{transform:rotate(180deg)}#ftx .gb{display:none;flex-direction:column;gap:8px;padding:0 10px 10px;max-height:340px;overflow-y:auto;overscroll-behavior:contain}#ftx .gr.open .gb{display:flex}#ftx .it{display:flex;align-items:center;gap:8px;border:1px solid var(--ln);border-radius:14px;padding:10px 12px;background:var(--bg)}'
     + '#ftx .it span{flex:1;min-width:0;font-size:18px;overflow-wrap:anywhere;color:var(--ink)}#ftx .it small{display:block;font-size:11px;color:var(--mut)}#ftx .it button{flex:0 0 auto;min-height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--ac);background:var(--card);color:var(--ac);font-family:inherit;font-weight:700;cursor:pointer}'
     + '#ftx .it button.ok{background:#128C3E;border-color:#128C3E;color:#fff}#ftx .ap{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding:12px;border-radius:16px;background:linear-gradient(90deg,rgba(18,140,62,.12),rgba(37,99,235,.12));font-weight:700;font-size:14px;color:var(--ink);text-decoration:none}#ftx .ap span{background:#128C3E;color:#fff;padding:8px 12px;border-radius:10px;white-space:nowrap}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -71,18 +71,28 @@
   var ta = host.querySelector('textarea'), ls = host.querySelector('.ls');
   ta.value = t.def;
   function track(e, p) { try { (window.dataLayer = window.dataLayer || []).push({ event: e, tool: p || '' }); } catch (x) {} }
+  var GROUPS = [['wa', '💬 ' + t.wa], ['ar', '✍️ ' + (t.g_ar || 'Arabic')], ['la', '🅰️ ' + (t.g_la || 'Fonts')], ['all', '✨ ' + (t.g_fr || 'Frames')]];
+  var openG = null;
   function render() {
-    var s = ta.value.trim() || t.def, ar = isAr(s), html = '', seen = {};
-    styles.forEach(function (st, i) {
-      if (st[0] === 'ar' && !ar) return; if (st[0] === 'la' && ar) return;
-      var v; try { v = st[1](s); } catch (e) { return; } if (!v || seen[v]) return; seen[v] = 1;
-      html += '<div class="it"><span dir="auto">' + v.replace(/&/g, '&amp;').replace(/</g, '&lt;') + (st[2] ? '<small>' + t.wa + '</small>' : '') + '</span><button data-i="' + i + '">' + t.copy + '</button></div>';
+    var s = ta.value.trim() || t.def, ar = isAr(s), seen = {}, html = '';
+    if (openG === null || (openG === 'ar' && !ar) || (openG === 'la' && ar)) openG = 'wa';
+    GROUPS.forEach(function (g) {
+      if (g[0] === 'ar' && !ar) return; if (g[0] === 'la' && ar) return;
+      var items = '';
+      styles.forEach(function (st, i) {
+        if (st[0] !== g[0]) return;
+        var v; try { v = st[1](s); } catch (e) { return; } if (!v || seen[v]) return; seen[v] = 1;
+        items += '<div class="it"><span dir="auto">' + v.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span><button data-i="' + i + '">' + t.copy + '</button></div>';
+      });
+      if (!items) return;
+      html += '<div class="gr' + (openG === g[0] ? ' open' : '') + '" data-g="' + g[0] + '"><button class="gh" aria-expanded="' + (openG === g[0]) + '">' + g[1] + ' <i>▼</i></button><div class="gb">' + items + '</div></div>';
     });
     ls.innerHTML = html;
   }
   ls.addEventListener('click', function (e) {
+    var h = e.target.closest('.gh'); if (h) { var gr = h.parentNode, k = gr.dataset.g; openG = gr.classList.contains('open') ? '' : k; ls.querySelectorAll('.gr').forEach(function (x) { var on = x.dataset.g === openG; x.classList.toggle('open', on); x.querySelector('.gh').setAttribute('aria-expanded', on); }); track('fancy_group', k); return; }
     var b = e.target.closest('button[data-i]'); if (!b) return;
-    var v = b.parentNode.querySelector('span').firstChild.textContent;
+    var v = b.parentNode.querySelector('span').textContent;
     var ok = function () { b.textContent = t.copied; b.classList.add('ok'); setTimeout(function () { b.textContent = t.copy; b.classList.remove('ok'); }, 1500); track('fancy_copy', b.dataset.i); };
     try { navigator.clipboard.writeText(v).then(ok, function () { prompt('', v); }); } catch (x) { prompt('', v); }
   });
