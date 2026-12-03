@@ -1,13 +1,13 @@
 /* GIF Sticker – free tools hub on the home page: tabs (sticker maker, WhatsApp without saving number). */
 (function () {
   var root = document.getElementById('gst-tools'); if (!root) return;
-  var HL = (document.documentElement.lang || 'en').toLowerCase(), L = HL === 'zh-tw' ? 'zt' : HL.slice(0, 2);
+  var HL = (document.documentElement.lang || 'en').toLowerCase(), L = HL === 'zh-tw' ? 'zt' : HL === 'fil' ? 'fil' : HL.slice(0, 2);
   var G = window.GST || {}, t = G[L] || G.en;
   var rtl = L === 'ar' || L === 'fa' || L === 'ur';
   var APP = 'https://play.google.com/store/apps/details?id=com.whatsappstickers.stickermakerforwhatsapp&referrer=utm_source%3Dsite%26utm_medium%3Dtools_';
   // default dialing code: Gulf by time zone, otherwise by page language
   var TZ = { 'Asia/Kuwait': '965', 'Asia/Riyadh': '966', 'Asia/Dubai': '971', 'Asia/Qatar': '974', 'Asia/Bahrain': '973', 'Asia/Muscat': '968', 'Africa/Cairo': '20', 'Asia/Baghdad': '964', 'Asia/Amman': '962', 'Asia/Beirut': '961', 'Africa/Casablanca': '212', 'Africa/Algiers': '213', 'Africa/Tunis': '216', 'Europe/Istanbul': '90', 'Asia/Karachi': '92', 'Asia/Kolkata': '91', 'Asia/Calcutta': '91', 'Asia/Jakarta': '62', 'Europe/Amsterdam': '31', 'Europe/Berlin': '49', 'Europe/Paris': '33', 'Europe/Madrid': '34', 'Europe/Rome': '39', 'Europe/London': '44', 'America/Sao_Paulo': '55', 'America/Mexico_City': '52', 'Europe/Moscow': '7', 'Asia/Tehran': '98', 'Asia/Dhaka': '880', 'Asia/Kuala_Lumpur': '60', 'Asia/Bangkok': '66', 'Asia/Ho_Chi_Minh': '84', 'Asia/Tokyo': '81', 'Asia/Seoul': '82', 'Asia/Shanghai': '86', 'Asia/Taipei': '886', 'Europe/Warsaw': '48', 'Europe/Kiev': '380', 'Europe/Kyiv': '380', 'Asia/Manila': '63', 'Africa/Lagos': '234', 'Africa/Nairobi': '254' };
-  var BYL = { ar: '966', tr: '90', es: '34', pt: '55', id: '62', nl: '31', de: '49', fr: '33', ru: '7', hi: '91', ur: '92', fa: '98', it: '39', ja: '81', ko: '82', zh: '86', zt: '886', vi: '84', th: '66', ms: '60', pl: '48', uk: '380', bn: '880', en: '1' };
+  var BYL = { ar: '966', tr: '90', es: '34', pt: '55', id: '62', nl: '31', de: '49', fr: '33', ru: '7', hi: '91', ur: '92', fa: '98', it: '39', ja: '81', ko: '82', zh: '86', zt: '886', vi: '84', th: '66', ms: '60', pl: '48', uk: '380', bn: '880', en: '1', az: '994', bg: '359', cs: '420', da: '45', el: '30', fi: '358', fil: '63', gu: '91', hu: '36', kk: '7', kn: '91', ml: '91', mr: '91', ne: '977', no: '47', pa: '91', ro: '40', sk: '421', sv: '46', sw: '254', ta: '91', te: '91' };
   var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
   var cc = TZ[tz] || BYL[L] || '1';
   var css = '#gst-tools{max-width:980px;margin:8px auto 18px;padding:0 16px}#gst-tools *{box-sizing:border-box}#gst-tools [hidden]{display:none!important}'
@@ -70,5 +70,5 @@
     var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js'; s.onload = draw; document.head.appendChild(s);
   };
   // sticker maker
-  var sm = document.createElement('script'); sm.src = '/tools/sticker-maker.js?v=3'; sm.defer = true; document.head.appendChild(sm);
+  var sm = document.createElement('script'); sm.src = '/tools/sticker-maker.js?v=4'; sm.defer = true; document.head.appendChild(sm);
 })();

@@ -1,7 +1,7 @@
 /* GIF Sticker – online sticker maker (photo → WhatsApp sticker 512×512 WebP). No upload: runs in the browser. */
 (function () {
   var host = document.getElementById('smk'); if (!host) return;
-  var HL = (document.documentElement.lang || 'en').toLowerCase(), L = HL === 'zh-tw' ? 'zt' : HL.slice(0, 2);
+  var HL = (document.documentElement.lang || 'en').toLowerCase(), L = HL === 'zh-tw' ? 'zt' : HL === 'fil' ? 'fil' : HL.slice(0, 2);
   var T = {
     en: { h: 'Make a WhatsApp sticker online', sub: 'Free, no sign-up. Your photo never leaves your device.', pick: 'Choose a photo', drop: 'or drop it here', bg: 'Remove background (AI)', bgw: 'Removing background… first time takes ~20 s', bgf: 'Couldn\'t remove the background on this device', txt: 'Text on sticker', txtp: 'Type a word…', col: 'Color', pos: 'Position', top: 'Top', bot: 'Bottom', out: 'White outline', dl: 'Download sticker (WebP)', dlp: 'Download PNG', ok: 'Saved! Now open WhatsApp → Stickers → Create, or add it with our app.', app: 'Make full animated packs in the app →', zoom: 'Size', reset: 'New photo' },
     ar: { h: 'صمّم ملصق واتساب أونلاين', sub: 'مجاني وبدون تسجيل. صورتك ما تطلع من جهازك.', pick: 'اختر صورة', drop: 'أو اسحبها هنا', bg: 'إزالة الخلفية بالذكاء الاصطناعي', bgw: 'جاري إزالة الخلفية… أول مرة تاخذ ٢٠ ثانية تقريباً', bgf: 'تعذّرت إزالة الخلفية على هذا الجهاز', txt: 'نص على الملصق', txtp: 'اكتب كلمة…', col: 'اللون', pos: 'المكان', top: 'فوق', bot: 'تحت', out: 'حدود بيضاء', dl: 'تحميل الملصق (WebP)', dlp: 'تحميل PNG', ok: 'تم الحفظ! افتح واتساب ← الملصقات ← إنشاء، أو أضفه بتطبيقنا.', app: 'اصنع حزم متحركة كاملة في التطبيق ←', zoom: 'الحجم', reset: 'صورة جديدة' },
