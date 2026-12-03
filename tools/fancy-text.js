@@ -61,14 +61,14 @@
   ];
   var css = '#ftx{max-width:640px;margin:0 auto}#ftx .fb{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:18px}#ftx h3{margin:0 0 4px;font-size:20px}#ftx .s{margin:0 0 12px;color:var(--mut);font-size:14px}'
     + '#ftx textarea{width:100%;min-height:64px;border:1px solid var(--ln);border-radius:14px;padding:10px 12px;font-family:inherit;font-size:17px;background:var(--bg);color:var(--ink);resize:vertical}'
-    + '#ftx .ls{display:flex;flex-direction:column;gap:10px;margin-top:12px}#ftx .gr{border:1px solid var(--ln);border-radius:16px;overflow:hidden;background:var(--card)}#ftx .gh{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;padding:0 14px;border:0;background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:16px;cursor:pointer}#ftx .gh i{font-style:normal;transition:transform .2s;color:var(--ac)}#ftx .gr.open .gh i{transform:rotate(180deg)}#ftx .gb{display:none;flex-direction:column;gap:8px;padding:0 10px 10px;max-height:340px;overflow-y:auto;overscroll-behavior:contain}#ftx .gr.open .gb{display:flex}#ftx .it{display:flex;align-items:center;gap:8px;border:1px solid var(--ln);border-radius:14px;padding:10px 12px;background:var(--bg)}'
+    + '#ftx .pv{display:none;margin-top:12px;padding:14px;border-radius:16px;border:2px solid var(--ac);background:var(--card);text-align:center}#ftx .pv.on{display:block}#ftx .pv div{font-size:26px;line-height:1.5;overflow-wrap:anywhere;color:var(--ink);margin-bottom:10px}#ftx .pv button{min-height:46px;padding:0 26px;border-radius:12px;border:0;background:#128C3E;color:#fff;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer}#ftx .it.sel{border-color:var(--ac);box-shadow:0 0 0 2px rgba(37,99,235,.25)}#ftx .it span{cursor:pointer}#ftx .ls{display:flex;flex-direction:column;gap:10px;margin-top:12px}#ftx .gr{border:1px solid var(--ln);border-radius:16px;overflow:hidden;background:var(--card)}#ftx .gh{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;padding:0 14px;border:0;background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:16px;cursor:pointer}#ftx .gh i{font-style:normal;transition:transform .2s;color:var(--ac)}#ftx .gr.open .gh i{transform:rotate(180deg)}#ftx .gb{display:none;flex-direction:column;gap:8px;padding:0 10px 10px;max-height:340px;overflow-y:auto;overscroll-behavior:contain}#ftx .gr.open .gb{display:flex}#ftx .it{display:flex;align-items:center;gap:8px;border:1px solid var(--ln);border-radius:14px;padding:10px 12px;background:var(--bg)}'
     + '#ftx .it span{flex:1;min-width:0;font-size:18px;overflow-wrap:anywhere;color:var(--ink)}#ftx .it small{display:block;font-size:11px;color:var(--mut)}#ftx .it button{flex:0 0 auto;min-height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--ac);background:var(--card);color:var(--ac);font-family:inherit;font-weight:700;cursor:pointer}'
     + '#ftx .it button.ok{background:#128C3E;border-color:#128C3E;color:#fff}#ftx .ap{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding:12px;border-radius:16px;background:linear-gradient(90deg,rgba(18,140,62,.12),rgba(37,99,235,.12));font-weight:700;font-size:14px;color:var(--ink);text-decoration:none}#ftx .ap span{background:#128C3E;color:#fff;padding:8px 12px;border-radius:10px;white-space:nowrap}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var APP = 'https://play.google.com/store/apps/details?id=com.whatsappstickers.stickermakerforwhatsapp&referrer=utm_source%3Dsite%26utm_medium%3Dtools_fancy';
-  host.innerHTML = '<div class="fb"><h3>' + t.h + '</h3><p class="s">' + t.s + '</p><textarea dir="auto" maxlength="200" placeholder="' + t.ph + '"></textarea><div class="ls"></div>'
+  host.innerHTML = '<div class="fb"><h3>' + t.h + '</h3><p class="s">' + t.s + '</p><textarea dir="auto" maxlength="200" placeholder="' + t.ph + '"></textarea><div class="pv"><div dir="auto"></div><button>📋 ' + t.copy + '</button></div><div class="ls"></div>'
     + '<a class="ap" href="' + APP + '" target="_blank" rel="noopener">' + t.app + ' <span>📲 ' + (rtl ? '←' : '→') + '</span></a></div>';
-  var ta = host.querySelector('textarea'), ls = host.querySelector('.ls');
+  var ta = host.querySelector('textarea'), ls = host.querySelector('.ls'), pv = host.querySelector('.pv'), sel = -1;
   ta.value = t.def;
   function track(e, p) { try { (window.dataLayer = window.dataLayer || []).push({ event: e, tool: p || '' }); } catch (x) {} }
   var GROUPS = [['wa', '💬 ' + t.wa], ['ar', '✍️ ' + (t.g_ar || 'Arabic')], ['la', '🅰️ ' + (t.g_la || 'Fonts')], ['all', '✨ ' + (t.g_fr || 'Frames')]];
@@ -82,19 +82,26 @@
       styles.forEach(function (st, i) {
         if (st[0] !== g[0]) return;
         var v; try { v = st[1](s); } catch (e) { return; } if (!v || seen[v]) return; seen[v] = 1;
-        items += '<div class="it"><span dir="auto">' + v.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span><button data-i="' + i + '">' + t.copy + '</button></div>';
+        items += '<div class="it' + (i === sel ? ' sel' : '') + '" data-s="' + i + '"><span dir="auto">' + v.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span><button data-i="' + i + '">' + t.copy + '</button></div>';
       });
       if (!items) return;
       html += '<div class="gr' + (openG === g[0] ? ' open' : '') + '" data-g="' + g[0] + '"><button class="gh" aria-expanded="' + (openG === g[0]) + '">' + g[1] + ' <i>▼</i></button><div class="gb">' + items + '</div></div>';
     });
     ls.innerHTML = html;
+    if (sel >= 0) { var v; try { v = styles[sel][1](s); } catch (e) {} pv.firstChild.textContent = v || s; pv.classList.add('on'); }
   }
   ls.addEventListener('click', function (e) {
     var h = e.target.closest('.gh'); if (h) { var gr = h.parentNode, k = gr.dataset.g; openG = gr.classList.contains('open') ? '' : k; ls.querySelectorAll('.gr').forEach(function (x) { var on = x.dataset.g === openG; x.classList.toggle('open', on); x.querySelector('.gh').setAttribute('aria-expanded', on); }); track('fancy_group', k); return; }
+    var it = e.target.closest('.it'); if (it && !e.target.closest('button')) { sel = +it.dataset.s; ls.querySelectorAll('.it').forEach(function (x) { x.classList.toggle('sel', x === it); }); pv.firstChild.textContent = it.querySelector('span').textContent; pv.classList.add('on'); try { pv.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (x) {} track('fancy_pick', it.dataset.s); return; }
     var b = e.target.closest('button[data-i]'); if (!b) return;
     var v = b.parentNode.querySelector('span').textContent;
     var ok = function () { b.textContent = t.copied; b.classList.add('ok'); setTimeout(function () { b.textContent = t.copy; b.classList.remove('ok'); }, 1500); track('fancy_copy', b.dataset.i); };
     try { navigator.clipboard.writeText(v).then(ok, function () { prompt('', v); }); } catch (x) { prompt('', v); }
   });
+  pv.querySelector('button').onclick = function () {
+    var b = this, v = pv.firstChild.textContent;
+    var ok = function () { b.textContent = '✅ ' + t.copied; setTimeout(function () { b.textContent = '📋 ' + t.copy; }, 1500); track('fancy_copy_pv', String(sel)); };
+    try { navigator.clipboard.writeText(v).then(ok, function () { prompt('', v); }); } catch (x) { prompt('', v); }
+  };
   ta.addEventListener('input', render); render();
 })();
