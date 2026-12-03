@@ -1,0 +1,90 @@
+/* GIF Sticker – fancy text for WhatsApp: WhatsApp formatting, Unicode font styles, Arabic decorations. Mounts into #ftx. */
+(function () {
+  var host = document.getElementById('ftx'); if (!host) return;
+  var HL = (document.documentElement.lang || 'en').toLowerCase(), L = HL === 'zh-tw' ? 'zt' : HL === 'fil' ? 'fil' : HL.slice(0, 2);
+  var G = window.GST || {}, t = (G[L] && G[L].ftx) || (G.en && G.en.ftx);
+  var rtl = L === 'ar' || L === 'fa' || L === 'ur';
+  function map(str, A, a, d) { // Latin letter/digit offsets into Unicode math alphabets
+    var out = '';
+    for (var ch of str) {
+      var c = ch.codePointAt(0);
+      if (c >= 65 && c <= 90 && A) out += typeof A === 'function' ? A(ch) : String.fromCodePoint(A + c - 65);
+      else if (c >= 97 && c <= 122 && a) out += typeof a === 'function' ? a(ch) : String.fromCodePoint(a + c - 97);
+      else if (c >= 48 && c <= 57 && d) out += String.fromCodePoint(d + c - 48);
+      else out += ch;
+    }
+    return out;
+  }
+  var SC = { B: 0x212C, E: 0x2130, F: 0x2131, H: 0x210B, I: 0x2110, L: 0x2112, M: 0x2133, R: 0x211B, e: 0x212F, g: 0x210A, o: 0x2134 };
+  var DS = { C: 0x2102, H: 0x210D, N: 0x2115, P: 0x2119, Q: 0x211A, R: 0x211D, Z: 0x2124 };
+  var FR = { C: 0x212D, H: 0x210C, I: 0x2111, R: 0x211C, Z: 0x2128 };
+  function ex(base, table) { return function (ch) { return table[ch] ? String.fromCodePoint(table[ch]) : String.fromCodePoint(base + ch.charCodeAt(0) - (ch < 'a' ? 65 : 97)); }; }
+  var small = 'ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ';
+  function comb(s, m) { var o = ''; for (var ch of s) o += ch === ' ' ? ' ' : ch + m; return o; }
+  var isAr = function (s) { return /[؀-ۿ]/.test(s); };
+  // Arabic: stretch letters that connect to the next one with tatweel
+  var NOJOIN = 'اأإآدذرزوؤةىء';
+  function stretch(s, n) { var o = '', a = Array.from(s); for (var i = 0; i < a.length; i++) { o += a[i]; var nx = a[i + 1]; if (/[ؠ-ي]/.test(a[i]) && nx && /[ؠ-ي]/.test(nx) && NOJOIN.indexOf(a[i]) < 0) o += 'ـ'.repeat(n); } return o; }
+  function harakat(s, h) { var o = '', a = Array.from(s); for (var i = 0; i < a.length; i++) { o += a[i]; if (/[ؠ-ي]/.test(a[i])) o += h[i % h.length]; } return o; }
+  var styles = [
+    ['wa', function (s) { return '*' + s + '*'; }, 'WhatsApp *'],
+    ['wa', function (s) { return '_' + s + '_'; }, 'WhatsApp _'],
+    ['wa', function (s) { return '~' + s + '~'; }, 'WhatsApp ~'],
+    ['wa', function (s) { return '```' + s + '```'; }, 'WhatsApp ```'],
+    ['ar', function (s) { return stretch(s, 1); }],
+    ['ar', function (s) { return stretch(s, 3); }],
+    ['ar', function (s) { return harakat(s, ['َ', 'ِ', 'ُ', 'ّ']); }],
+    ['ar', function (s) { return harakat(stretch(s, 1), ['ً', 'ٌ', 'ٍ']); }],
+    ['ar', function (s) { return '﴿ ' + s + ' ﴾'; }],
+    ['ar', function (s) { return '❀ ' + stretch(s, 1) + ' ❀'; }],
+    ['ar', function (s) { return '꧁ ' + s + ' ꧂'; }],
+    ['ar', function (s) { return '♡ ' + harakat(s, ['ٰ']) + ' ♡'; }],
+    ['la', function (s) { return map(s, 0x1D400, 0x1D41A, 0x1D7CE); }],
+    ['la', function (s) { return map(s, 0x1D434, function (c) { return c === 'h' ? 'ℎ' : String.fromCodePoint(0x1D44E + c.charCodeAt(0) - 97); }); }],
+    ['la', function (s) { return map(s, 0x1D468, 0x1D482); }],
+    ['la', function (s) { return map(s, ex(0x1D49C, SC), ex(0x1D4B6, SC)); }],
+    ['la', function (s) { return map(s, 0x1D4D0, 0x1D4EA); }],
+    ['la', function (s) { return map(s, ex(0x1D504, FR), 0x1D51E); }],
+    ['la', function (s) { return map(s, ex(0x1D538, DS), 0x1D552, 0x1D7D8); }],
+    ['la', function (s) { return map(s, 0x1D5D4, 0x1D5EE, 0x1D7EC); }],
+    ['la', function (s) { return map(s, 0x1D670, 0x1D68A, 0x1D7F6); }],
+    ['la', function (s) { return map(s, 0x24B6, 0x24D0); }],
+    ['la', function (s) { return map(s, 0x1F150, 0x1F150 + 0); }],
+    ['la', function (s) { return map(s, 0xFF21, 0xFF41, 0xFF10); }],
+    ['la', function (s) { return map(s, function (c) { return small[c.charCodeAt(0) - 65]; }, function (c) { return small[c.charCodeAt(0) - 97]; }); }],
+    ['la', function (s) { return comb(s, '̶'); }],
+    ['la', function (s) { return comb(s, '̲'); }],
+    ['all', function (s) { return '★彡 ' + s + ' 彡★'; }],
+    ['all', function (s) { return '•°¯`•• ' + s + ' ••´¯°•'; }],
+    ['all', function (s) { return '【 ' + s + ' 】'; }],
+    ['all', function (s) { return '✦ ' + s + ' ✦'; }]
+  ];
+  var css = '#ftx{max-width:640px;margin:0 auto}#ftx .fb{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:18px}#ftx h3{margin:0 0 4px;font-size:20px}#ftx .s{margin:0 0 12px;color:var(--mut);font-size:14px}'
+    + '#ftx textarea{width:100%;min-height:64px;border:1px solid var(--ln);border-radius:14px;padding:10px 12px;font-family:inherit;font-size:17px;background:var(--bg);color:var(--ink);resize:vertical}'
+    + '#ftx .ls{display:flex;flex-direction:column;gap:8px;margin-top:12px}#ftx .it{display:flex;align-items:center;gap:8px;border:1px solid var(--ln);border-radius:14px;padding:10px 12px;background:var(--bg)}'
+    + '#ftx .it span{flex:1;min-width:0;font-size:18px;overflow-wrap:anywhere;color:var(--ink)}#ftx .it small{display:block;font-size:11px;color:var(--mut)}#ftx .it button{flex:0 0 auto;min-height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--ac);background:var(--card);color:var(--ac);font-family:inherit;font-weight:700;cursor:pointer}'
+    + '#ftx .it button.ok{background:#128C3E;border-color:#128C3E;color:#fff}#ftx .ap{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding:12px;border-radius:16px;background:linear-gradient(90deg,rgba(18,140,62,.12),rgba(37,99,235,.12));font-weight:700;font-size:14px;color:var(--ink);text-decoration:none}#ftx .ap span{background:#128C3E;color:#fff;padding:8px 12px;border-radius:10px;white-space:nowrap}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  var APP = 'https://play.google.com/store/apps/details?id=com.whatsappstickers.stickermakerforwhatsapp&referrer=utm_source%3Dsite%26utm_medium%3Dtools_fancy';
+  host.innerHTML = '<div class="fb"><h3>' + t.h + '</h3><p class="s">' + t.s + '</p><textarea dir="auto" maxlength="200" placeholder="' + t.ph + '"></textarea><div class="ls"></div>'
+    + '<a class="ap" href="' + APP + '" target="_blank" rel="noopener">' + t.app + ' <span>📲 ' + (rtl ? '←' : '→') + '</span></a></div>';
+  var ta = host.querySelector('textarea'), ls = host.querySelector('.ls');
+  ta.value = t.def;
+  function track(e, p) { try { (window.dataLayer = window.dataLayer || []).push({ event: e, tool: p || '' }); } catch (x) {} }
+  function render() {
+    var s = ta.value.trim() || t.def, ar = isAr(s), html = '', seen = {};
+    styles.forEach(function (st, i) {
+      if (st[0] === 'ar' && !ar) return; if (st[0] === 'la' && ar) return;
+      var v; try { v = st[1](s); } catch (e) { return; } if (!v || seen[v]) return; seen[v] = 1;
+      html += '<div class="it"><span dir="auto">' + v.replace(/&/g, '&amp;').replace(/</g, '&lt;') + (st[2] ? '<small>' + t.wa + '</small>' : '') + '</span><button data-i="' + i + '">' + t.copy + '</button></div>';
+    });
+    ls.innerHTML = html;
+  }
+  ls.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-i]'); if (!b) return;
+    var v = b.parentNode.querySelector('span').firstChild.textContent;
+    var ok = function () { b.textContent = t.copied; b.classList.add('ok'); setTimeout(function () { b.textContent = t.copy; b.classList.remove('ok'); }, 1500); track('fancy_copy', b.dataset.i); };
+    try { navigator.clipboard.writeText(v).then(ok, function () { prompt('', v); }); } catch (x) { prompt('', v); }
+  });
+  ta.addEventListener('input', render); render();
+})();

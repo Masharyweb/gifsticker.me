@@ -10,7 +10,7 @@
   var BYL = { ar: '966', tr: '90', es: '34', pt: '55', id: '62', nl: '31', de: '49', fr: '33', ru: '7', hi: '91', ur: '92', fa: '98', it: '39', ja: '81', ko: '82', zh: '86', zt: '886', vi: '84', th: '66', ms: '60', pl: '48', uk: '380', bn: '880', en: '1', az: '994', bg: '359', cs: '420', da: '45', el: '30', fi: '358', fil: '63', gu: '91', hu: '36', kk: '7', kn: '91', ml: '91', mr: '91', ne: '977', no: '47', pa: '91', ro: '40', sk: '421', sv: '46', sw: '254', ta: '91', te: '91' };
   var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
   var cc = TZ[tz] || BYL[L] || '1';
-  var css = '#gst-tools{max-width:980px;margin:8px auto 18px;padding:0 16px}#gst-tools *{box-sizing:border-box}#gst-tools [hidden]{display:none!important}'
+  var css = '#gst-tools{display:block;width:100%;min-width:0;max-width:980px;margin:8px auto 18px;padding:0 16px;overflow-x:clip}#gst-tools .tb{max-width:100%}#gst-tools *{box-sizing:border-box}#gst-tools [hidden]{display:none!important}'
     + '#gst-tools .gh{text-align:center;margin:6px 0 12px}#gst-tools .gh h2{margin:0 0 4px;font-size:clamp(22px,4vw,30px)}#gst-tools .gh p{margin:0;color:var(--mut)}'
     + '#gst-tools .tb{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}#gst-tools .tb::-webkit-scrollbar{display:none}'
     + '#gst-tools .tb button{flex:0 0 auto;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ln);background:var(--card);color:var(--ink);font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap}'
@@ -26,8 +26,9 @@
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   root.setAttribute('dir', rtl ? 'rtl' : 'ltr');
   root.innerHTML = '<div class="gh"><h2>' + t.title + '</h2><p>' + t.sub + '</p></div>'
-    + '<div class="tb" role="tablist"><button role="tab" data-k="sticker">🖼️ ' + t.ts + '</button><button role="tab" data-k="whatsapp">💬 ' + t.tw + '</button></div>'
+    + '<div class="tb" role="tablist"><button role="tab" data-k="sticker">🖼️ ' + t.ts + '</button><button role="tab" data-k="whatsapp">💬 ' + t.tw + '</button><button role="tab" data-k="fancy">🔤 ' + ((t.ftx && t.ftx.tab) || 'Fancy text') + '</button></div>'
     + '<div data-p="sticker"><div id="smk"></div></div>'
+    + '<div data-p="fancy" hidden><div id="ftx"></div></div>'
     + '<div data-p="whatsapp" hidden><div class="wa"><h3>' + t.h + '</h3><p class="s">' + t.s + '</p>'
     + '<div class="r"><input class="cc" inputmode="tel" value="+' + cc + '" aria-label="code"><input class="ph" inputmode="tel" placeholder="' + t.num + '" aria-label="phone"></div>'
     + '<div class="r"><input class="ms" placeholder="' + t.msg + '" aria-label="message"></div>'
@@ -38,13 +39,14 @@
   var $ = function (s) { return root.querySelector(s); };
   function track(e, p) { try { (window.dataLayer = window.dataLayer || []).push({ event: e, tool: p || '' }); } catch (x) {} }
   function show(k, push) {
-    root.querySelectorAll('[data-k]').forEach(function (b) { var on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    root.querySelectorAll('[data-k]').forEach(function (b) { var on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); if (on && (push || location.hash)) { try { b.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} } });
     root.querySelectorAll('[data-p]').forEach(function (p) { p.hidden = p.dataset.p !== k; });
     if (push) { try { history.replaceState(null, '', '#' + k); } catch (e) {} track('tool_tab', k); }
   }
   root.querySelectorAll('[data-k]').forEach(function (b) { b.onclick = function () { show(b.dataset.k, true); }; });
-  show(location.hash === '#whatsapp' ? 'whatsapp' : 'sticker', false);
-  window.addEventListener('hashchange', function () { if (location.hash === '#whatsapp' || location.hash === '#sticker') show(location.hash.slice(1), false); });
+  var KS = ['sticker', 'whatsapp', 'fancy'], h0 = location.hash.slice(1);
+  show(KS.indexOf(h0) >= 0 ? h0 : 'sticker', false);
+  window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (KS.indexOf(h) >= 0) show(h, false); });
   // WhatsApp link
   var msg = $('.m');
   function link() {
@@ -70,5 +72,6 @@
     var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js'; s.onload = draw; document.head.appendChild(s);
   };
   // sticker maker
+  var fx = document.createElement('script'); fx.src = '/tools/fancy-text.js?v=1'; fx.defer = true; document.head.appendChild(fx);
   var sm = document.createElement('script'); sm.src = '/tools/sticker-maker.js?v=6'; sm.defer = true; document.head.appendChild(sm);
 })();
