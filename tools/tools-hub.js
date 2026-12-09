@@ -74,6 +74,9 @@
     var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js'; s.onload = draw; document.head.appendChild(s);
   };
   // sticker maker
-  var fx = document.createElement('script'); fx.src = '/tools/fancy-text.js?v=4'; fx.defer = true; document.head.appendChild(fx);
-  var sm = document.createElement('script'); sm.src = '/tools/sticker-maker.js?v=6'; sm.defer = true; document.head.appendChild(sm);
+  // speed: load the heavy tools on the first interaction, not during page load
+  var lt = 0; function loadTools() { if (lt) return; lt = 1;
+    var fx = document.createElement('script'); fx.src = '/tools/fancy-text.js?v=4'; fx.defer = true; document.head.appendChild(fx);
+    var sm = document.createElement('script'); sm.src = '/tools/sticker-maker.js?v=6'; sm.defer = true; document.head.appendChild(sm); }
+  ['scroll', 'touchstart', 'mousemove', 'keydown', 'click', 'focusin'].forEach(function (e) { addEventListener(e, loadTools, { once: true, passive: true }); });
 })();
