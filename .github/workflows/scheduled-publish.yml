@@ -1,0 +1,32 @@
+name: Scheduled article publish
+on:
+  schedule:
+    - cron: "17 6 * * *"   # 09:17 Kuwait
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Merge due articles
+        run: |
+          git config user.name Masharyweb
+          git config user.email Masharyweb@users.noreply.github.com
+          TODAY=$(date -u +%F)
+          URLS=""
+          for row in $(jq -c '.[]' .github/schedule.json); do
+            B=$(echo "$row" | jq -r .branch); D=$(echo "$row" | jq -r .date); U=$(echo "$row" | jq -r .url)
+            if [[ "$D" < "$TODAY" || "$D" == "$TODAY" ]] && git ls-remote --exit-code --heads origin "$B" >/dev/null; then
+              if ! git merge-base --is-ancestor "origin/$B" HEAD; then
+                git merge --no-edit "origin/$B" && URLS="$URLS \"$U\","
+              fi
+            fi
+          done
+          git push origin HEAD:main
+          if [ -n "$URLS" ]; then
+            BODY="{\"host\":\"gifsticker.me\",\"key\":\"a7f3c9e2b4d84f1e9c6a2b7d5e8f0a13\",\"keyLocation\":\"https://gifsticker.me/a7f3c9e2b4d84f1e9c6a2b7d5e8f0a13.txt\",\"urlList\":[${URLS%,} , \"https://gifsticker.me/\", \"https://gifsticker.me/sitemap.xml\"]}"
+            curl -s -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' -d "$BODY" -w "IndexNow %{http_code}\n"
+          fi
