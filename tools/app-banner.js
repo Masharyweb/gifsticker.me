@@ -3,8 +3,7 @@
   try {
     var ua = navigator.userAgent || '';
     if (!/Android/i.test(ua) || !/Mobile/i.test(ua)) return;
-    if (/play_click_banner_closed/.test(document.cookie)) return;
-    try { var t0 = +localStorage.getItem('gst_banner_closed') || 0; if (Date.now() - t0 < 7 * 864e5) return; } catch (e) {}
+    var CLOSED = 0; try { var t0 = +localStorage.getItem('gst_banner_closed') || 0; CLOSED = Date.now() - t0 < 7 * 864e5; } catch (e) {}
   } catch (e) { return; }
   var HL = (document.documentElement.lang || 'en'), l = HL.toLowerCase(), k = l.split('-')[0];
   if (l === 'zh-tw' || l === 'zh-hant') k = 'zt';
@@ -74,7 +73,21 @@
     d.querySelector('button').onclick = function () { d.classList.remove('on'); try { localStorage.setItem('gst_banner_closed', String(Date.now())); } catch (e) {} };
     document.body.appendChild(d); requestAnimationFrame(function () { d.classList.add('on'); });
   }
-  var done = 0; function go() { if (done) return; done = 1; show(); }
+  var D = { en: 'Turn any GIF or video into an animated WhatsApp sticker in seconds.', ar: 'حوّل أي GIF أو فيديو إلى ستيكر متحرك للواتساب في ثواني.', nl: 'Maak van elke GIF of video in een paar seconden een bewegende WhatsApp-sticker.', de: 'Mach aus jedem GIF oder Video in Sekunden einen animierten WhatsApp-Sticker.', fr: 'Transforme n’importe quel GIF ou vidéo en sticker animé pour WhatsApp, en quelques secondes.', it: 'Trasforma qualsiasi GIF o video in uno sticker animato per WhatsApp in pochi secondi.', es: 'Convierte cualquier GIF o video en un sticker animado para WhatsApp en segundos.', pt: 'Transforme qualquer GIF ou vídeo em figurinha animada para WhatsApp em segundos.', tr: 'Herhangi bir GIF ya da videoyu saniyeler içinde hareketli WhatsApp çıkartmasına çevir.', id: 'Ubah GIF atau video apa pun jadi stiker WA bergerak dalam hitungan detik.', ru: 'Превращай любой GIF или видео в анимированный стикер для WhatsApp за секунды.', pl: 'Zamień dowolny GIF lub film w animowaną naklejkę do WhatsApp w kilka sekund.', fa: 'هر گیف یا ویدیو را در چند ثانیه به استیکر متحرک واتساپ تبدیل کن.', ur: 'کسی بھی GIF یا ویڈیو کو چند سیکنڈ میں واٹس ایپ کا متحرک اسٹیکر بنائیں۔', hi: 'किसी भी GIF या वीडियो को सेकंडों में WhatsApp का एनिमेटेड स्टिकर बनाएं।' };
+  function card() {
+    var host = document.querySelector('article') || document.querySelector('main'); if (!host || document.getElementById('gstc')) return;
+    var ps = host.querySelectorAll(':scope > p, :scope > h2'), at = null, n = 0;
+    for (var i = 0; i < ps.length; i++) { if (ps[i].tagName === 'H2') { n++; if (n === 2) { at = ps[i]; break; } } }
+    if (!at) return;
+    var c = document.createElement('a'); c.id = 'gstc'; c.href = url.replace('banner', 'native'); c.target = '_blank'; c.rel = 'noopener'; if (rtl) c.dir = 'rtl';
+    c.style.cssText = 'display:flex;align-items:center;gap:12px;margin:22px 0;padding:14px;border:1px solid var(--ln,#DCE1EC);border-radius:14px;background:var(--card,#fff);color:inherit;text-decoration:none';
+    c.innerHTML = '<img src="/img/app-icon-180.png" alt="" width="56" height="56" style="width:56px;height:56px;border-radius:12px;flex:none"><span style="flex:1;min-width:0"><b style="display:block;font-size:15px"></b><span class="d" style="display:block;font-size:13px;opacity:.8;margin:2px 0 6px"></span><span style="display:inline-flex;align-items:center;gap:6px;background:#000;color:#fff;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600">' + pl.replace('width="20" height="22"', 'width="14" height="16"') + 'Google Play</span></span>';
+    c.querySelector('b').textContent = t[0]; c.querySelector('.d').textContent = D[k] || t[1];
+    c.addEventListener('click', function () { try { gtag('event', 'play_click', { page: location.pathname, place: 'native' }); } catch (e) {} });
+    at.parentNode.insertBefore(c, at);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', card); else card();
+  var done = 0; function go() { if (done || CLOSED) return; done = 1; show(); }
   setTimeout(go, 5000);
   addEventListener('scroll', function () { if (scrollY > 400) go(); }, { passive: true });
 })();
