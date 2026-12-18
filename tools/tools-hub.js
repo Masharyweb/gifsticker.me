@@ -47,7 +47,7 @@
   }
   root.querySelectorAll('[data-k]').forEach(function (b) { b.onclick = function () { show(b.dataset.k, true); }; });
   var KS = ['sticker', 'whatsapp', 'fancy'], h0 = location.hash.slice(1);
-  show(KS.indexOf(h0) >= 0 ? h0 : 'sticker', false);
+  show(KS.indexOf(h0) >= 0 ? h0 : (KS.indexOf(root.dataset.def) >= 0 ? root.dataset.def : 'sticker'), false);
   window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (KS.indexOf(h) >= 0) show(h, false); });
   // WhatsApp link
   var msg = $('.m');
