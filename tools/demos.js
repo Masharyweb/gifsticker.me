@@ -74,8 +74,8 @@
   if (!k || !T[k]) return;
   var L = T[k], rtl = (k === 'ar');
   var HL = {en:'en',ar:'ar',nl:'nl-NL',de:'de-DE',fr:'fr-FR',it:'it-IT',es:(seg === 'es-es' ? 'es-ES' : 'es-419')}[k];
-  var LST = {'':'gb-sticker-maker',nl:'nl-stickers-maken',de:'de-sticker-erstellen',fr:'fr-creer-sticker',it:'it-creare-sticker','es-es':'es-crear-stickers'};
-  function play(c) { return 'https://play.google.com/store/apps/details?id=com.whatsappstickers.stickermakerforwhatsapp' + (LST[seg] ? '&listing=' + LST[seg] : '') + '&hl=' + HL + '&referrer=utm_source%3Dsite%26utm_medium%3Ddemo%26utm_campaign%3Ddemo-' + c + '-' + (seg || 'en'); }
+  var LST = {en:'gb-sticker-maker',nl:'nl-stickers-maken',de:'de-sticker-erstellen',fr:'fr-creer-sticker',it:'it-creare-sticker',es:'es-crear-stickers'};
+  function play(c) { return 'https://play.google.com/store/apps/details?id=com.whatsappstickers.stickermakerforwhatsapp' + (LST[k] ? '&listing=' + LST[k] : '') + '&hl=' + HL + '&referrer=utm_source%3Dsite%26utm_medium%3Ddemo%26utm_campaign%3Ddemo-' + c + '-' + (seg || 'en'); }
 
   var want = [];
   var rest = P.replace(/^\/[^\/]+\//, '/');
