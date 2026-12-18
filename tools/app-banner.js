@@ -68,7 +68,7 @@
     var d = document.createElement('div'); d.id = 'gstb'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'app'); if (rtl) d.dir = 'rtl';
     d.innerHTML = '<img class="i" src="/img/app-icon-180.png" alt="GIF Sticker" width="44" height="44"><div class="tx"><b></b><small></small></div><a class="g" rel="noopener" target="_blank">' + pl + '<span><i></i><em>Google Play</em></span></a><button type="button" aria-label="close">✕</button>';
     d.querySelector('b').textContent = t[0]; d.querySelector('small').textContent = t[1]; d.querySelector('a.g i').textContent = t[2]; d.querySelector('a.g i').style.fontStyle = 'normal';
-    var a = d.querySelector('a.g'); a.href = url;
+    var a = d.querySelector('a.g'); a.href = url.replace('utm_campaign%3D', 'utm_campaign%3Dbanner-');
     a.addEventListener('click', function () { try { gtag('event', 'play_click', { page: location.pathname, place: 'banner' }); } catch (e) {} });
     d.querySelector('button').onclick = function () { d.classList.remove('on'); try { localStorage.setItem('gst_banner_closed', String(Date.now())); } catch (e) {} };
     document.body.appendChild(d); requestAnimationFrame(function () { d.classList.add('on'); });
@@ -80,7 +80,7 @@ Object.assign(D, { it: D.it, ms: 'Tukar mana-mana GIF atau video jadi pelekat Wh
     var hs = host.querySelectorAll('h2'), at = hs[1] || hs[0] || null;
     if (!at) { var ps = host.querySelectorAll('p'); at = ps[2] || ps[ps.length - 1] || null; if (at) at = at.nextSibling || at; }
     if (!at || !at.parentNode) return;
-    var c = document.createElement('a'); c.id = 'gstc'; c.href = url.replace('banner', 'native'); c.target = '_blank'; c.rel = 'noopener'; if (rtl) c.dir = 'rtl';
+    var c = document.createElement('a'); c.id = 'gstc'; c.href = url.replace('banner', 'native').replace('utm_campaign%3D', 'utm_campaign%3Dnative-'); c.target = '_blank'; c.rel = 'noopener'; if (rtl) c.dir = 'rtl';
     c.style.cssText = 'display:flex;align-items:center;gap:12px;margin:22px 0;padding:14px;border:1px solid var(--ln,#DCE1EC);border-radius:14px;background:var(--card,#fff);color:inherit;text-decoration:none';
     c.innerHTML = '<img src="/img/app-icon-180.png" alt="" width="56" height="56" style="width:56px;height:56px;border-radius:12px;flex:none"><span style="flex:1;min-width:0"><b style="display:block;font-size:15px"></b><span class="d" style="display:block;font-size:13px;opacity:.8;margin:2px 0 6px"></span><span style="display:inline-flex;align-items:center;gap:6px;background:#000;color:#fff;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600">' + pl.replace('width="20" height="22"', 'width="14" height="16"') + 'Google Play</span></span>';
     c.querySelector('b').textContent = t[0]; c.querySelector('.d').textContent = D[k] || t[1];
@@ -88,6 +88,18 @@ Object.assign(D, { it: D.it, ms: 'Tukar mana-mana GIF atau video jadi pelekat Wh
     at.parentNode.insertBefore(c, at);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', card); else card();
+  function topbar() {
+    if (document.getElementById('gstt')) return;
+    var s2 = document.createElement('style');
+    s2.textContent = '#gstt{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:10px;background:#16A34A;color:#fff;padding:7px 12px;padding-top:calc(7px + env(safe-area-inset-top,0px));font:600 14px/1.2 system-ui,sans-serif;text-decoration:none}#gstt img{width:30px;height:30px;border-radius:7px;flex:none}#gstt span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gstt b{display:flex;align-items:center;gap:5px;background:#000;border-radius:8px;padding:6px 10px;font-size:13px;flex:none}body{padding-top:46px!important}header,.bar,.hd,.top{top:46px!important}';
+    document.head.appendChild(s2);
+    var a = document.createElement('a'); a.id = 'gstt'; a.href = url.replace('banner', 'topbar').replace('utm_campaign%3D', 'utm_campaign%3Dtopbar-'); a.target = '_blank'; a.rel = 'noopener'; if (rtl) a.dir = 'rtl';
+    a.innerHTML = '<img src="/img/app-icon-180.png" alt="" width="30" height="30"><span></span><b>' + pl.replace('width="20" height="22"', 'width="14" height="16"') + 'Google Play</b>';
+    a.querySelector('span').textContent = t[0];
+    a.addEventListener('click', function () { try { gtag('event', 'play_click', { page: location.pathname, place: 'topbar' }); } catch (e) {} });
+    document.body.insertBefore(a, document.body.firstChild);
+  }
+  if (document.body) topbar(); else document.addEventListener('DOMContentLoaded', topbar);
   var done = 0; function go() { if (done || CLOSED) return; done = 1; show(); }
   setTimeout(go, 5000);
   addEventListener('scroll', function () { if (scrollY > 400) go(); }, { passive: true });
