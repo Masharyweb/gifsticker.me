@@ -1,0 +1,80 @@
+/* GIF Sticker – "get the app" banner. Android phones only (not iPhone/iPad, not desktop). Text in the page language; Play link with hl = page language. */
+(function () {
+  try {
+    var ua = navigator.userAgent || '';
+    if (!/Android/i.test(ua) || !/Mobile/i.test(ua)) return;
+    if (/play_click_banner_closed/.test(document.cookie)) return;
+    try { var t0 = +localStorage.getItem('gst_banner_closed') || 0; if (Date.now() - t0 < 7 * 864e5) return; } catch (e) {}
+  } catch (e) { return; }
+  var HL = (document.documentElement.lang || 'en'), l = HL.toLowerCase(), k = l.split('-')[0];
+  if (l === 'zh-tw' || l === 'zh-hant') k = 'zt';
+  var T = {
+    en: ['Make your own stickers', 'Free app for Android', 'Get it on'],
+    ar: ['اصنع ستيكراتك بنفسك', 'تطبيق مجاني لأندرويد', 'حمّله من'],
+    nl: ['Maak je eigen stickers', 'Gratis app voor Android', 'Download via'],
+    de: ['Mach deine eigenen Sticker', 'Kostenlose App für Android', 'Jetzt bei'],
+    fr: ['Crée tes propres stickers', 'Appli gratuite pour Android', 'Disponible sur'],
+    it: ['Crea i tuoi sticker', 'App gratuita per Android', 'Disponibile su'],
+    es: ['Crea tus propios stickers', 'App gratis para Android', 'Disponible en'],
+    pt: ['Crie suas próprias figurinhas', 'App grátis para Android', 'Disponível no'],
+    tr: ['Kendi çıkartmalarını yap', 'Android için ücretsiz uygulama', 'Hemen indir:'],
+    id: ['Bikin stiker sendiri', 'Aplikasi gratis untuk Android', 'Download di'],
+    ms: ['Buat pelekat sendiri', 'Aplikasi percuma untuk Android', 'Dapatkan di'],
+    ru: ['Создавай свои стикеры', 'Бесплатное приложение для Android', 'Скачать в'],
+    uk: ['Створюй власні стікери', 'Безкоштовний застосунок для Android', 'Завантажити в'],
+    pl: ['Twórz własne naklejki', 'Darmowa aplikacja na Androida', 'Pobierz z'],
+    ro: ['Creează-ți stickerele', 'Aplicație gratuită pentru Android', 'Descarcă din'],
+    cs: ['Vytvoř si vlastní samolepky', 'Aplikace zdarma pro Android', 'Stáhnout z'],
+    sk: ['Vytvor si vlastné nálepky', 'Aplikácia zadarmo pre Android', 'Stiahnuť z'],
+    hu: ['Készítsd el a saját matricáid', 'Ingyenes Android-alkalmazás', 'Letöltés:'],
+    bg: ['Направи свои стикери', 'Безплатно приложение за Android', 'Изтегли от'],
+    el: ['Φτιάξε τα δικά σου αυτοκόλλητα', 'Δωρεάν εφαρμογή για Android', 'Κατέβασε από'],
+    sv: ['Gör dina egna stickers', 'Gratis app för Android', 'Hämta på'],
+    da: ['Lav dine egne stickers', 'Gratis app til Android', 'Hent på'],
+    no: ['Lag dine egne stickers', 'Gratis app for Android', 'Last ned på'],
+    nb: ['Lag dine egne stickers', 'Gratis app for Android', 'Last ned på'],
+    fi: ['Tee omat tarrasi', 'Ilmainen sovellus Androidille', 'Lataa'],
+    fa: ['استیکرهای خودت را بساز', 'برنامه رایگان اندروید', 'دانلود از'],
+    ur: ['اپنے اسٹیکرز خود بنائیں', 'اینڈرائیڈ کے لیے مفت ایپ', 'ڈاؤن لوڈ کریں'],
+    hi: ['अपने स्टिकर खुद बनाएं', 'Android के लिए फ्री ऐप', 'डाउनलोड करें'],
+    bn: ['নিজের স্টিকার বানান', 'Android-এর জন্য ফ্রি অ্যাপ', 'ডাউনলোড করুন'],
+    pa: ['ਆਪਣੇ ਸਟਿੱਕਰ ਖੁਦ ਬਣਾਓ', 'Android ਲਈ ਮੁਫ਼ਤ ਐਪ', 'ਡਾਊਨਲੋਡ ਕਰੋ'],
+    gu: ['તમારા સ્ટીકર જાતે બનાવો', 'Android માટે મફત એપ', 'ડાઉનલોડ કરો'],
+    mr: ['तुमचे स्टिकर स्वतः बनवा', 'Android साठी मोफत अ‍ॅप', 'डाउनलोड करा'],
+    ne: ['आफ्नै स्टिकर बनाउनुहोस्', 'Android का लागि निःशुल्क एप', 'डाउनलोड गर्नुहोस्'],
+    ta: ['உங்கள் ஸ்டிக்கர்களை நீங்களே செய்யுங்கள்', 'Android-க்கு இலவச ஆப்', 'பதிவிறக்குங்கள்'],
+    te: ['మీ స్టిక్కర్లు మీరే చేయండి', 'Android కోసం ఉచిత యాప్', 'డౌన్‌లోడ్ చేయండి'],
+    kn: ['ನಿಮ್ಮ ಸ್ಟಿಕ್ಕರ್ ನೀವೇ ಮಾಡಿ', 'Android ಗೆ ಉಚಿತ ಆ್ಯಪ್', 'ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ'],
+    ml: ['സ്വന്തം സ്റ്റിക്കറുകൾ ഉണ്ടാക്കൂ', 'Android-നുള്ള സൗജന്യ ആപ്പ്', 'ഡൗൺലോഡ് ചെയ്യൂ'],
+    th: ['ทำสติ๊กเกอร์ของคุณเอง', 'แอปฟรีสำหรับ Android', 'ดาวน์โหลดที่'],
+    vi: ['Tự làm sticker của bạn', 'Ứng dụng miễn phí cho Android', 'Tải trên'],
+    fil: ['Gumawa ng sariling sticker', 'Libreng app para sa Android', 'I-download sa'],
+    ja: ['自分だけのスタンプを作ろう', 'Android用無料アプリ', 'ダウンロード'],
+    ko: ['나만의 스티커 만들기', 'Android용 무료 앱', '다운로드'],
+    zh: ['制作你自己的贴纸', '免费安卓应用', '下载'],
+    zt: ['製作你自己的貼圖', '免費 Android 應用程式', '下載'],
+    sw: ['Tengeneza vibandiko vyako', 'Programu bure ya Android', 'Pakua kwenye'],
+    kk: ['Өз стикерлеріңді жаса', 'Android-қа тегін қосымша', 'Жүктеу:'],
+    uz: ['O‘z stikerlaringizni yarating', 'Android uchun bepul ilova', 'Yuklab olish:'],
+    az: ['Öz stikerlərini yarat', 'Android üçün pulsuz tətbiq', 'Yüklə:']
+  };
+  var t = T[k] || T.en, rtl = /^(ar|fa|ur)$/.test(k);
+  var hl = k === 'zt' ? 'zh-TW' : k === 'zh' ? 'zh-CN' : HL;
+  var url = 'https://play.google.com/store/apps/details?id=com.whatsappstickers.stickermakerforwhatsapp&hl=' + encodeURIComponent(hl) + '&referrer=utm_source%3Dsite%26utm_medium%3Dbanner%26utm_campaign%3D' + encodeURIComponent(l);
+  var css = '#gstb{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:10px;background:#141B33;color:#EEF1F8;border:1px solid #26304D;border-radius:14px;padding:10px 12px;font:14px/1.3 system-ui,sans-serif;transform:translateY(140%);transition:transform .35s ease}#gstb.on{transform:none}#gstb img.i{width:44px;height:44px;border-radius:10px;flex:none}#gstb .tx{flex:1;min-width:0}#gstb b{display:block;font-weight:600}#gstb small{color:#A9B3CC;font-size:12px}#gstb a.g{display:flex;align-items:center;gap:6px;background:#000;color:#fff;border:1px solid #5f6368;border-radius:8px;padding:6px 10px;text-decoration:none;flex:none}#gstb a.g span{display:flex;flex-direction:column;font-size:9px;line-height:1.1}#gstb a.g span em{font-style:normal;font-size:13px;font-weight:600}#gstb button{background:none;border:0;color:#A9B3CC;font-size:18px;padding:4px;cursor:pointer}';
+  var pl = '<svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M1 1l10 10L1 21c-.4-.2-.6-.6-.6-1.1V2.1C.4 1.6.6 1.2 1 1z" fill="#00d7fe"/><path d="M14.3 7.7L11 11 1 1c.2-.1.5-.1.8.1l12.5 6.6z" fill="#00f076"/><path d="M14.3 14.3L1.8 20.9c-.3.2-.6.2-.8.1l10-10 3.3 3.3z" fill="#ff3a44"/><path d="M18.4 10l-4.1-2.3L11 11l3.3 3.3 4.1-2.3c.8-.5.8-1.5 0-2z" fill="#ffd500"/></svg>';
+  function show() {
+    if (document.getElementById('gstb')) return;
+    var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
+    var d = document.createElement('div'); d.id = 'gstb'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'app'); if (rtl) d.dir = 'rtl';
+    d.innerHTML = '<img class="i" src="/img/app-icon-180.png" alt="GIF Sticker" width="44" height="44"><div class="tx"><b></b><small></small></div><a class="g" rel="noopener" target="_blank">' + pl + '<span><i></i><em>Google Play</em></span></a><button type="button" aria-label="close">✕</button>';
+    d.querySelector('b').textContent = t[0]; d.querySelector('small').textContent = t[1]; d.querySelector('a.g i').textContent = t[2]; d.querySelector('a.g i').style.fontStyle = 'normal';
+    var a = d.querySelector('a.g'); a.href = url;
+    a.addEventListener('click', function () { try { gtag('event', 'play_click', { page: location.pathname, place: 'banner' }); } catch (e) {} });
+    d.querySelector('button').onclick = function () { d.classList.remove('on'); try { localStorage.setItem('gst_banner_closed', String(Date.now())); } catch (e) {} };
+    document.body.appendChild(d); requestAnimationFrame(function () { d.classList.add('on'); });
+  }
+  var done = 0; function go() { if (done) return; done = 1; show(); }
+  setTimeout(go, 5000);
+  addEventListener('scroll', function () { if (scrollY > 400) go(); }, { passive: true });
+})();
