@@ -2,7 +2,7 @@
 (function () {
   try {
     var ua = navigator.userAgent || '';
-    if (!/Android/i.test(ua) || !/Mobile/i.test(ua)) return;
+    var ANDROID = /Android/i.test(ua) && /Mobile/i.test(ua);
     var CLOSED = 0; try { var t0 = +localStorage.getItem('gst_banner_closed') || 0; CLOSED = Date.now() - t0 < 7 * 864e5; } catch (e) {}
   } catch (e) { return; }
   var HL = (document.documentElement.lang || 'en'), l = HL.toLowerCase(), k = l.split('-')[0];
@@ -87,7 +87,6 @@ Object.assign(D, { it: D.it, ms: 'Tukar mana-mana GIF atau video jadi pelekat Wh
     c.addEventListener('click', function () { try { gtag('event', 'play_click', { page: location.pathname, place: 'native' }); } catch (e) {} });
     at.parentNode.insertBefore(c, at);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', card); else card();
   function topbar() {
     if (document.getElementById('gstt')) return;
     var s2 = document.createElement('style');
@@ -100,6 +99,8 @@ Object.assign(D, { it: D.it, ms: 'Tukar mana-mana GIF atau video jadi pelekat Wh
     document.body.insertBefore(a, document.body.firstChild);
   }
   if (document.body) topbar(); else document.addEventListener('DOMContentLoaded', topbar);
+  if (!ANDROID) return;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', card); else card();
   var done = 0; function go() { if (done || CLOSED) return; done = 1; show(); }
   setTimeout(go, 5000);
   addEventListener('scroll', function () { if (scrollY > 400) go(); }, { passive: true });
