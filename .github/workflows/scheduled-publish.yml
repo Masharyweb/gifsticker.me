@@ -17,11 +17,17 @@ jobs:
           git config user.email Masharyweb@users.noreply.github.com
           TODAY=$(date -u +%F)
           URLS=""
+          FAILED=""
           for row in $(jq -c '.[]' .github/schedule.json); do
             B=$(echo "$row" | jq -r .branch); D=$(echo "$row" | jq -r .date); U=$(echo "$row" | jq -r .url)
             if [[ "$D" < "$TODAY" || "$D" == "$TODAY" ]] && git ls-remote --exit-code --heads origin "$B" >/dev/null; then
               if ! git merge-base --is-ancestor "origin/$B" HEAD; then
-                git merge --no-edit "origin/$B" && URLS="$URLS \"$U\","
+                if git merge --no-edit "origin/$B"; then
+                  URLS="$URLS \"$U\","
+                else
+                  git merge --abort
+                  FAILED="$FAILED $B"
+                fi
               fi
             fi
           done
@@ -29,4 +35,9 @@ jobs:
           if [ -n "$URLS" ]; then
             BODY="{\"host\":\"gifsticker.me\",\"key\":\"a7f3c9e2b4d84f1e9c6a2b7d5e8f0a13\",\"keyLocation\":\"https://gifsticker.me/a7f3c9e2b4d84f1e9c6a2b7d5e8f0a13.txt\",\"urlList\":[${URLS%,} , \"https://gifsticker.me/\", \"https://gifsticker.me/sitemap.xml\"]}"
             curl -s -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' -d "$BODY" -w "IndexNow %{http_code}\n"
+          fi
+          # one conflicting branch must not block the others, and must not pass silently
+          if [ -n "$FAILED" ]; then
+            echo "::error::Not published, merge conflict:$FAILED"
+            exit 1
           fi
