@@ -106,9 +106,12 @@ function render(){
 }
 async function hide(sec,id){
   if(!document.getElementById('cf'+id)){const s=feed.sections.find(x=>x.id===sec);const it=[...$('#items').children][s.items.findIndex(x=>x.id===id)];const c=document.createElement('button');c.id='cf'+id;c.className='del';c.textContent='تأكيد الإخفاء';c.onclick=()=>hide(sec,id);it.append(c);return}
-  const s=feed.sections.find(x=>x.id===sec);s.items=s.items.filter(x=>x.id!==id);
-  const r=await put('feed.json',b64(JSON.stringify(feed)),'admin: hide '+id+' from '+sec,feedSha);feedSha=r.content.sha;render();
+  try{const j=await gh('feed.json');feed=JSON.parse(unb64(j.content));
+    const s=feed.sections.find(x=>x.id===sec);s.items=s.items.filter(x=>x.id!==id);
+    const r=await put('feed.json',b64(JSON.stringify(feed)),'admin: hide '+id+' from '+sec,j.sha);feedSha=r.content.sha;render();
+  }catch(e){alertBox('خطأ في الإخفاء: '+e.message)}
 }
+function alertBox(t){const l=$('#log');l.textContent=t;l.className='bad';$('#add').scrollIntoView()}
 function slug(t){return (t.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g,'').trim().replace(/\s+/g,'-').slice(0,30))||'s'}
 
 $('#file').onchange=()=>{const f=$('#file').files[0];if(!f)return;const v=$('#vid');v.src=URL.createObjectURL(f);$('#preview').hidden=false;
