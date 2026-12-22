@@ -60,6 +60,9 @@
   var t = T[k] || T.en, rtl = /^(ar|fa|ur)$/.test(k);
   var hl = k === 'zt' ? 'zh-TW' : k === 'zh' ? 'zh-CN' : HL;
   var LST = { nl: 'nl-stickers-maken', de: 'de-sticker-erstellen', fr: 'fr-creer-sticker', it: 'it-creare-sticker', es: 'es-crear-stickers', en: 'gb-sticker-maker' };
+  /* one language = many countries: a country listing only for that country */
+  if (l !== 'es-es') delete LST.es;
+  if (!/^en-gb/i.test(navigator.language || '')) delete LST.en;
   var LANGURL = 'https://play.google.com/store/apps/details?id=com.whatsappstickers.stickermakerforwhatsapp&hl=' + encodeURIComponent(k === 'zt' ? 'zh-TW' : k === 'zh' ? 'zh-CN' : HL) + '&referrer=utm_source%3Dsite%26utm_medium%3Dlang%26utm_campaign%3Dlang-' + encodeURIComponent(l);
   var url = 'https://play.google.com/store/apps/details?id=com.whatsappstickers.stickermakerforwhatsapp' + (LST[k] ? '&listing=' + LST[k] : '') + '&hl=' + encodeURIComponent(hl) + '&referrer=utm_source%3Dsite%26utm_medium%3Dbanner%26utm_campaign%3D' + encodeURIComponent(l);
   var css = '#gstb{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:10px;background:#141B33;color:#EEF1F8;border:1px solid #26304D;border-radius:14px;padding:10px 12px;font:14px/1.3 system-ui,sans-serif;transform:translateY(140%);transition:transform .35s ease}#gstb.on{transform:none}#gstb img.i{width:44px;height:44px;border-radius:10px;flex:none}#gstb .tx{flex:1;min-width:0}#gstb b{display:block;font-weight:600}#gstb small{color:#A9B3CC;font-size:12px}#gstb a.g{display:flex;align-items:center;gap:6px;background:#000;color:#fff;border:1px solid #5f6368;border-radius:8px;padding:6px 10px;text-decoration:none;flex:none}#gstb a.g span{display:flex;flex-direction:column;font-size:9px;line-height:1.1}#gstb a.g span em{font-style:normal;font-size:13px;font-weight:600}#gstb button{background:none;border:0;color:#A9B3CC;font-size:18px;padding:4px;cursor:pointer}';

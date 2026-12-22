@@ -435,6 +435,8 @@
   var L = T[k], rtl = (k === 'ar' || k === 'fa' || k === 'ur');
   var HL = {ta:'ta',te:'te',ml:'ml',kn:'kn',mr:'mr',gu:'gu',pa:'pa',ne:'ne',kk:'kk',uz:'uz',ja:'ja',ko:'ko',zh:'zh-CN',zt:'zh-TW',fa:'fa',ur:'ur',bn:'bn',fil:'fil',az:'az',sw:'sw',uk:'uk',cs:'cs',sk:'sk',hu:'hu',el:'el',bg:'bg',da:'da',no:'no',fi:'fi',ms:'ms',pt:(seg==='pt-pt'?'pt-PT':'pt-BR'),tr:'tr',id:'id',ru:'ru',hi:'hi',pl:'pl',ro:'ro',sv:'sv',vi:'vi',th:'th',en:'en',ar:'ar',nl:'nl-NL',de:'de-DE',fr:'fr-FR',it:'it-IT',es:(seg === 'es-es' ? 'es-ES' : 'es-419')}[k];
   var LST = {en:'gb-sticker-maker',nl:'nl-stickers-maken',de:'de-sticker-erstellen',fr:'fr-creer-sticker',it:'it-creare-sticker',es:'es-crear-stickers'};
+  if ((document.documentElement.lang || '').toLowerCase() !== 'es-es') delete LST.es;
+  if (!/^en-gb/i.test(navigator.language || '')) delete LST.en;
   function play(c) { return 'https://play.google.com/store/apps/details?id=com.whatsappstickers.stickermakerforwhatsapp' + (LST[k] ? '&listing=' + LST[k] : '') + '&hl=' + HL + '&referrer=utm_source%3Dsite%26utm_medium%3Ddemo%26utm_campaign%3Ddemo-' + c + '-' + (seg || 'en'); }
 
   var want = [];
