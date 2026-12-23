@@ -95,5 +95,5 @@ Object.assign(D, { it: D.it, ms: 'Tukar mana-mana GIF atau video jadi pelekat Wh
   if (document.body) topbar(); else document.addEventListener('DOMContentLoaded', topbar);
   if (!ANDROID) return;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', card); else card();
-  var sh = document.createElement('script'); sh.src = '/tools/app-sheet.js?v=1'; sh.async = true; document.head.appendChild(sh); // install sheet, replaces the old bottom bar
+  var sh = document.createElement('script'); sh.src = '/tools/app-sheet.js?v=2'; sh.async = true; document.head.appendChild(sh); // install sheet, replaces the old bottom bar
 })();

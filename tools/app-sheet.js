@@ -11,7 +11,8 @@
   var topic =
     /sound-button-missing/.test(q) ? 'nosound' :
     /sound|avec-son|met-geluid/.test(q) ? 'sound' :
-    /occasions|new-year|christmas|noel|annee|kerst/.test(q) ? 'occasion' :
+    /new-year|christmas|noel|annee|kerst-gif/.test(q) ? 'funny' : // now 2027, winter and family sticker pages
+    /occasions/.test(q) ? 'occasion' :
     /status/.test(q) ? 'status' :
     /wallpaper|widget/.test(q) ? 'live' :
     /not-adding|sticker-size|stickers-bigger|not-playing|bewegen-niet/.test(q) ? 'fix' :
