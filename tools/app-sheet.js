@@ -11,12 +11,13 @@
   var topic =
     /sound-button-missing/.test(q) ? 'nosound' :
     /sound|avec-son|met-geluid/.test(q) ? 'sound' :
-    /new-year|christmas|noel|annee|kerst-gif/.test(q) ? 'funny' : // now 2027, winter and family sticker pages
+    /beterschap|bedankt/.test(q) ? 'say' :
+    /stickers-2027|winter|hiver|famil/.test(q) ? 'funny' :
     /occasions/.test(q) ? 'occasion' :
     /status/.test(q) ? 'status' :
     /wallpaper|widget/.test(q) ? 'live' :
     /not-adding|sticker-size|stickers-bigger|not-playing|bewegen-niet/.test(q) ? 'fix' :
-    /love|quick-reply|goedemorgen|welterusten/.test(q) ? 'say' :
+    /love|quick-reply|goedemorgen|welterusten|beterschap|bedankt/.test(q) ? 'say' :
     /funny|sticker-ideas|meme/.test(q) ? 'funny' :
     /video/.test(q) ? 'video' :
     /background|photo|text-stickers|text-on-stickers|names/.test(q) ? 'photo' :
