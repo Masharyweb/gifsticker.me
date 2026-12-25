@@ -38,6 +38,14 @@
     + '<a class="ap" href="' + APP + 'wa" target="_blank" rel="noopener">' + t.app + ' <span>📲 ' + (rtl ? '←' : '→') + '</span></a></div></div>';
   var GD = {"de": ["/de/whatsapp-tools-guide/", "Anleitung"], "fr": ["/fr/whatsapp-tools-guide/", "Guide"], "it": ["/it/whatsapp-tools-guide/", "Guida"], "ru": ["/ru/whatsapp-tools-guide/", "Инструкция"], "pl": ["/pl/whatsapp-tools-guide/", "Poradnik"], "uk": ["/uk/whatsapp-tools-guide/", "Інструкція"], "ro": ["/ro/whatsapp-tools-guide/", "Ghid"], "cs": ["/cs/whatsapp-tools-guide/", "Návod"], "sk": ["/sk/whatsapp-tools-guide/", "Návod"], "hu": ["/hu/whatsapp-tools-guide/", "Útmutató"], "el": ["/el/whatsapp-tools-guide/", "Οδηγός"], "sv": ["/sv/whatsapp-tools-guide/", "Guide"], "da": ["/da/whatsapp-tools-guide/", "Guide"], "no": ["/no/whatsapp-tools-guide/", "Guide"], "fi": ["/fi/whatsapp-tools-guide/", "Ohje"], "hi": ["/hi/whatsapp-tools-guide/", "गाइड"], "ur": ["/ur/whatsapp-tools-guide/", "رہنمائی"], "fa": ["/fa/whatsapp-tools-guide/", "راهنما"], "bn": ["/bn/whatsapp-tools-guide/", "গাইড"], "ms": ["/ms/whatsapp-tools-guide/", "Panduan"], "vi": ["/vi/whatsapp-tools-guide/", "Hướng dẫn"], "th": ["/th/whatsapp-tools-guide/", "คู่มือ"], "ja": ["/ja/whatsapp-tools-guide/", "ガイド"], "ko": ["/ko/whatsapp-tools-guide/", "가이드"], "zh": ["/zh/whatsapp-tools-guide/", "指南"], "fil": ["/fil/whatsapp-tools-guide/", "Gabay"], "sw": ["/sw/whatsapp-tools-guide/", "Mwongozo"], "az": ["/az/whatsapp-tools-guide/", "Bələdçi"], "bg": ["/bg/whatsapp-tools-guide/", "Ръководство"], "kk": ["/kk/whatsapp-tools-guide/", "Нұсқаулық"], "uz": ["/uz/whatsapp-tools-guide/", "Qo‘llanma"], "ne": ["/ne/whatsapp-tools-guide/", "गाइड"], "mr": ["/mr/whatsapp-tools-guide/", "मार्गदर्शक"], "gu": ["/gu/whatsapp-tools-guide/", "માર્ગદર્શિકા"], "pa": ["/pa/whatsapp-tools-guide/", "ਗਾਈਡ"], "ta": ["/ta/whatsapp-tools-guide/", "வழிகாட்டி"], "te": ["/te/whatsapp-tools-guide/", "గైడ్"], "kn": ["/kn/whatsapp-tools-guide/", "ಮಾರ್ಗದರ್ಶಿ"], "ml": ["/ml/whatsapp-tools-guide/", "ഗൈഡ്"], "ar": ["/ar/blog/free-tools/", "الشرح"], "en": ["/blog/free-tools/", "Guide"], "tr": ["/tr/blog/free-tools/", "Rehber"], "es": ["/es/blog/free-tools/", "Guía"], "pt": ["/pt/blog/free-tools/", "Guia"], "id": ["/id/blog/free-tools/", "Panduan"], "nl": ["/nl/blog/free-tools/", "Handleiding"], "zt": ["/zh-tw/whatsapp-tools-guide/", "教學"]}, gd = GD[L] || GD.en;
   root.insertAdjacentHTML('beforeend', '<p style="text-align:center;margin:14px 0 0"><a href="' + gd[0] + '" style="color:var(--ac);font-weight:700">📖 ' + gd[1] + '</a></p>');
+  // single-tool mode: <section id="gst-tools" data-only="whatsapp"> shows only the link tool inside an article
+  var ONLY = root.dataset.only || '';
+  if (ONLY) {
+    root.style.cssText = '--ac:#2563EB;padding:0;margin:14px 0 22px;max-width:none';
+    ['.gh', '.tb', '.wa h3', '.wa .s'].forEach(function (q) { var e = root.querySelector(q); if (e) e.hidden = true; });
+    root.lastElementChild.hidden = true;
+    root.querySelector('.ap').insertAdjacentHTML('afterbegin', '<img src="/img/app-icon-192.png" width="40" height="40" alt="GIF Sticker" style="border-radius:10px;flex:0 0 auto">');
+  }
   var $ = function (s) { return root.querySelector(s); };
   function track(e, p) { try { (window.dataLayer = window.dataLayer || []).push({ event: e, tool: p || '' }); } catch (x) {} }
   function show(k, push) {
@@ -47,8 +55,8 @@
   }
   root.querySelectorAll('[data-k]').forEach(function (b) { b.onclick = function () { show(b.dataset.k, true); }; });
   var KS = ['sticker', 'whatsapp', 'fancy'], h0 = location.hash.slice(1);
-  show(KS.indexOf(h0) >= 0 ? h0 : (KS.indexOf(root.dataset.def) >= 0 ? root.dataset.def : 'sticker'), false);
-  window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (KS.indexOf(h) >= 0) show(h, false); });
+  show(ONLY || (KS.indexOf(h0) >= 0 ? h0 : (KS.indexOf(root.dataset.def) >= 0 ? root.dataset.def : 'sticker')), false);
+  window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (!ONLY && KS.indexOf(h) >= 0) show(h, false); });
   // WhatsApp link
   var msg = $('.m');
   function link() {
@@ -78,5 +86,5 @@
   var lt = 0; function loadTools() { if (lt) return; lt = 1;
     var fx = document.createElement('script'); fx.src = '/tools/fancy-text.js?v=4'; fx.defer = true; document.head.appendChild(fx);
     var sm = document.createElement('script'); sm.src = '/tools/sticker-maker.js?v=6'; sm.defer = true; document.head.appendChild(sm); }
-  ['scroll', 'touchstart', 'mousemove', 'keydown', 'click', 'focusin'].forEach(function (e) { addEventListener(e, loadTools, { once: true, passive: true }); });
+  if (!ONLY) ['scroll', 'touchstart', 'mousemove', 'keydown', 'click', 'focusin'].forEach(function (e) { addEventListener(e, loadTools, { once: true, passive: true }); });
 })();
