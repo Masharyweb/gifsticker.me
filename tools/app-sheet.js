@@ -34,7 +34,7 @@
       '&referrer=utm_source%3Dsite%26utm_medium%3Dsheet%26utm_campaign%3Dsheet-' + topic + '-' + s + '-' + k;
   }
   var css = '#gsh,#gsh *{font-family:system-ui,Roboto,sans-serif;margin:0;padding:0;float:none;min-height:0;max-height:none;letter-spacing:normal;text-transform:none;text-align:start}#gsh svg{width:auto;height:auto;flex:none}#gsh{--b:#fff;--f:#10162A;--m:#5A6480;--l:#E4E8F2;position:fixed;z-index:70;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:460px;margin:0 auto;box-sizing:border-box;padding:14px;border-radius:22px;background:var(--b);color:var(--f);border:1px solid var(--l);box-shadow:0 12px 40px rgba(16,22,42,.22);font:400 14px/1.45 system-ui,Roboto,sans-serif;transform:translateY(130%);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.1),opacity .25s}' +
-    '#gsh.on{transform:none;opacity:1}#gsh *{box-sizing:border-box}#gsh .r{display:flex;align-items:center;gap:12px}#gsh .v{position:relative;width:76px;height:76px;flex:none;border-radius:18px;background:linear-gradient(135deg,#E9F9EF,#E8EEFF)}#gsh video{width:76px;height:76px;object-fit:contain;display:block;border-radius:18px}#gsh .v img{width:76px;height:76px;border-radius:18px;display:block}#gsh .v i{position:absolute;bottom:-5px;inset-inline-end:-5px;width:26px;height:26px;border-radius:50%;background:#16A34A;color:#fff;display:grid;place-items:center;border:2px solid var(--b)}' +
+    '#gsh.on{transform:none;opacity:1}#gsh.ah{transform:translateY(130%);opacity:0;pointer-events:none;visibility:hidden;transition:none}#gsh *{box-sizing:border-box}#gsh .r{display:flex;align-items:center;gap:12px}#gsh .v{position:relative;width:76px;height:76px;flex:none;border-radius:18px;background:linear-gradient(135deg,#E9F9EF,#E8EEFF)}#gsh video{width:76px;height:76px;object-fit:contain;display:block;border-radius:18px}#gsh .v img{width:76px;height:76px;border-radius:18px;display:block}#gsh .v i{position:absolute;bottom:-5px;inset-inline-end:-5px;width:26px;height:26px;border-radius:50%;background:#16A34A;color:#fff;display:grid;place-items:center;border:2px solid var(--b)}' +
     '#gsh .x{flex:1;min-width:0;padding-inline-end:26px}#gsh b{display:block;font-size:17px;line-height:1.35;font-weight:700}#gsh p{font-weight:400;margin:3px 0 0;color:var(--m);font-size:14px}#gsh .g{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:12px;min-height:52px;padding:6px 12px;border-radius:14px;background:#15803D;color:#fff;text-decoration:none;font-size:16px;font-weight:700}#gsh .g div{display:flex;flex-direction:column;align-items:center;line-height:1.25;min-width:0}#gsh .g span{white-space:nowrap}#gsh .g small{font-weight:500;font-size:12px}#gsh .g:active{background:#166534}' +
     '#gsh .c{position:absolute;top:4px;inset-inline-end:4px;width:44px;height:44px;border:0;background:none;color:var(--m);display:grid;place-items:center;cursor:pointer}#gsh a:focus-visible,#gsh button:focus-visible{outline:3px solid #2F5FE0;outline-offset:2px;border-radius:14px}' +
     '@media(prefers-color-scheme:dark){#gsh{--b:#171E35;--f:#F2F5FC;--m:#AEB8D2;--l:#2B3554}#gsh .v{background:#222B48}}@media(prefers-reduced-motion:reduce){#gsh{transition:none}}';
@@ -59,10 +59,18 @@
   }
   function close() { el.classList.remove('on'); setTimeout(function () { el.hidden = !el.classList.contains('on'); }, 450); ev('sheet_close', stage); tShown = Date.now(); if (stage === 2) ls('gst_sheet_quiet', String(Date.now() + 3 * 864e5)); }
   function depth() { var h = document.documentElement.scrollHeight - innerHeight; return h > 0 ? scrollY / h : 1; }
+  // never cover an ad: the sheet waits, or steps aside, while any part of an ad is on screen
+  function adIn() { return [].some.call(document.querySelectorAll('.gad,.google-auto-placed'), function (g) { var b = g.getBoundingClientRect(); return b.height > 0 && b.bottom > 0 && b.top < innerHeight + 40; }); }
+  var back; function aside() {
+    if (!el) return;
+    if (adIn()) { clearTimeout(back); back = 0; el.classList.add('ah'); }
+    else if (el.classList.contains('ah') && !back) back = setTimeout(function () { back = 0; if (!adIn()) el.classList.remove('ah'); }, 700);
+  }
+  addEventListener('scroll', aside, { passive: true }); addEventListener('resize', aside);
   // 1st: after 8 s, or 4 s once the reader has scrolled a screen. 2nd: long reading, at least 40 s after the 1st was closed.
   var iv;
   function start() { iv = setInterval(function () {
-    if (document.hidden) return; var n = Date.now(), open = el && el.classList.contains('on');
+    aside(); if (document.hidden || adIn()) return; var n = Date.now(), open = el && el.classList.contains('on');
     if (stage === 0) { if (n - t0 > 8000 || (n - t0 > 4000 && scrollY > innerHeight * .8)) show(shown ? 2 : 1); }
     else if (stage === 1 && !open && n - tShown > 40000 && depth() > .35) show(2);
     if (stage === 2 || shown >= 2) clearInterval(iv);

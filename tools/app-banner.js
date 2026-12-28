@@ -71,6 +71,7 @@ Object.assign(D, { it: D.it, ms: 'Tukar mana-mana GIF atau video jadi pelekat Wh
     var host = document.querySelector('article') || document.querySelector('main'); if (!host || document.getElementById('gstc')) return;
     var hs = host.querySelectorAll('h2'), at = hs[1] || hs[0] || null;
     if (!at) { var ps = host.querySelectorAll('p'); at = ps[2] || ps[ps.length - 1] || null; if (at) at = at.nextSibling || at; }
+    if (at && at.previousElementSibling && at.previousElementSibling.className === 'gad') at = hs[0] !== at ? hs[0] : hs[1] || at; // keep our card away from an ad
     if (!at || !at.parentNode) return;
     var c = document.createElement('a'); c.id = 'gstc'; c.href = url.replace('banner', 'native').replace('utm_campaign%3D', 'utm_campaign%3Dnative-'); c.target = '_blank'; c.rel = 'noopener'; if (rtl) c.dir = 'rtl';
     c.style.cssText = 'display:flex;align-items:center;gap:12px;margin:22px 0;padding:14px;border:1px solid var(--ln,#DCE1EC);border-radius:14px;background:var(--card,#fff);color:inherit;text-decoration:none';
@@ -95,5 +96,5 @@ Object.assign(D, { it: D.it, ms: 'Tukar mana-mana GIF atau video jadi pelekat Wh
   if (document.body) topbar(); else document.addEventListener('DOMContentLoaded', topbar);
   if (!ANDROID) return;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', card); else card();
-  var sh = document.createElement('script'); sh.src = '/tools/app-sheet.js?v=2'; sh.async = true; document.head.appendChild(sh); // install sheet, replaces the old bottom bar
+  var sh = document.createElement('script'); sh.src = '/tools/app-sheet.js?v=3'; sh.async = true; document.head.appendChild(sh); // install sheet, replaces the old bottom bar
 })();
