@@ -544,7 +544,7 @@
 
   function mount() {
     var main = document.querySelector('main') || document.querySelector('article') || document.body;
-    var hs = main.querySelectorAll('h2'), anchor = hs[0] || null;
+    var hs = main.querySelectorAll('h2'), anchor = main.querySelector('[data-demo-before]') || hs[0] || null;
     var box = document.createElement('div');
     box.className = 'gsd-wrap';
     if (rtl) box.dir = 'rtl';
