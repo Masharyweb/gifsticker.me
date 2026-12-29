@@ -13,7 +13,7 @@
       lh:'Number to link',lc:'Message any number without saving it to your contacts.',lp:'Phone number',lm:'Message (optional)',lv:'Hello',lo:'Open',
       sh:'Status saver',sc:'Save the status photos and videos you like.',ss:'Saved to your gallery'},
     ar: {dl:'حمّل التطبيق مجاناً',tap:'اضغط ستكر وأرسله',done:'تم',
-      ct:'سوّ ستكرك المتحرك بثواني',cs:'جرّب الحين: اضغط أي ستكر تحت الجوال وشوف كيف يوصل.',c1:'اختر GIF أو فيديو من جوالك',c2:'قصّ اللقطة وأضف كلامك',c3:'أضفه وأرسله لربعك',
+      ct:'اصنع ستيكرك المتحرك بثوانٍ',cs:'جرّب الحين: اضغط أي ستكر تحت الجوال وشوف كيف يوصل.',c1:'اختر GIF أو فيديو من جوالك',c2:'قصّ اللقطة وأضف كلامك',c3:'أضفه وأرسله لربعك',
       nm:'سارة',on:'متصلة الآن',ty:'تكتب...',hi:'شوف هالستكر',me:'ههههه حلو!',rp:['هههه حلو!','من وين جبته؟','سويته بنفسي','أبي واحد بعد'],
       bt:'شيل الخلفية بضغطة وحدة',bs:'اسحب الشريط وشوف الفرق: المربعات تعني إن الخلفية صارت شفافة.',b1:'اختر صورة أو GIF',b2:'اضغط «تلقائي» وتنشال الخلفية',b3:'عدّل بالممحاة وحوّلها ستكر',bh:'قص الخلفية',bb:'قبل',ba:'بعد',au:'تلقائي',
       th:'قص الفيديو',tc:'حوّل أي فيديو إلى GIF: اختر أحلى ثانيتين وخلها ستكر.',ti:'اسحب الأطراف لاختيار اللقطة',sec:'ث',
@@ -459,7 +459,7 @@
   + '.gsd .txt{flex:1 1 260px;min-width:0;max-width:360px}.gsd h3{margin:0 0 6px;font-size:20px;line-height:1.3}.gsd p{margin:0 0 14px;font-size:15px;line-height:1.7;color:#444}'
   + '.gsd .st{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;font-size:15px;line-height:1.6}.gsd .n{min-width:28px;height:28px;border-radius:50%;background:#E1F5EE;color:#085041;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}'
   + '.gsd .go{display:inline-block;margin-top:4px;padding:10px 18px;border-radius:10px;background:#0F6E56;color:#fff!important;text-decoration:none;font-weight:600;font-size:15px}'
-  + '.gsd .stk{width:62px;height:62px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:34px;animation:gsdb 1.6s ease-in-out infinite}'
+  + '.gsd .stk{width:84px;height:84px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:34px;animation:gsdb 1.6s ease-in-out infinite}'
   + '.gsd .msg{display:flex;margin:4px 0;animation:gsdp .35s ease-out}.gsd .bub{max-width:140px;padding:6px 10px;border-radius:12px;font-size:12px;line-height:1.5;border:1px solid #e3e3e3}'
   + '.gsd .tray{display:flex;gap:5px;justify-content:center;padding:7px;border-top:1px solid #eee}.gsd .tray button{width:36px;height:36px;border-radius:10px;border:0;padding:0;font-size:20px;cursor:pointer}'
   + '.gsd .chk{background-color:#fff;background-image:linear-gradient(45deg,#D1D1D1 25%,transparent 25%,transparent 75%,#D1D1D1 75%),linear-gradient(45deg,#D1D1D1 25%,transparent 25%,transparent 75%,#D1D1D1 75%);background-size:16px 16px;background-position:0 0,8px 8px}'
@@ -475,7 +475,7 @@
   function side(c, t, s, steps) {
     return '<div class="txt"><h3>' + esc(t) + '</h3><p>' + esc(s) + '</p>' + steps.map(function (x, i) { return '<div class="st"><span class="n">' + (i + 1) + '</span><span>' + esc(x) + '</span></div>'; }).join('') + '<a class="go" data-gsd="' + c + '" href="' + play(c) + '" target="_blank" rel="noopener">&#9654; ' + esc(L.dl) + '</a></div>';
   }
-  var S = [['#FAC775', '&#128516;'], ['#F4C0D1', '&#10084;&#65039;'], ['#CECBF6', '&#11088;'], ['#9FE1CB', '&#127881;']];
+  var S = [['transparent', '<img src="/img/st/cat.webp" width="160" height="160" alt="" style="width:100%;height:100%;display:block;object-fit:contain">'], ['transparent', '<img src="/img/st/laugh.webp" width="160" height="160" alt="" style="width:100%;height:100%;display:block;object-fit:contain">'], ['transparent', '<img src="/img/st/avocado.webp" width="160" height="160" alt="" style="width:100%;height:100%;display:block;object-fit:contain">'], ['transparent', '<img src="/img/st/giggle.webp" width="160" height="160" alt="" style="width:100%;height:100%;display:block;object-fit:contain">']];
   var builders = {
     chat: function (w) {
       w.innerHTML = phone('<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:#0F6E56;color:#fff"><div style="width:26px;height:26px;border-radius:50%;background:#9FE1CB;color:#04342C;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:12px">' + esc(L.nm.charAt(0)) + '</div><div style="flex:1"><div style="font-weight:600;font-size:12px">' + esc(L.nm) + '</div><div class="gs-on" style="font-size:11px;opacity:.85">' + esc(L.on) + '</div></div><span>&#128249;</span></div>',
@@ -489,8 +489,8 @@
       [function () { txt(false, L.hi); }, function () { stk(false, S[0]); }, function () { txt(true, L.me); }, function () { stk(true, S[1]); }].forEach(function (f, i) { setTimeout(f, 400 + i * 800); });
     },
     bg: function (w) {
-      w.innerHTML = phone(hdr(L.bh), '<div class="gs-stage chk" style="position:relative;height:250px;margin:0 8px;border-radius:12px;overflow:hidden;cursor:ew-resize;touch-action:none"><div class="gs-orig" style="position:absolute;inset:0;background:#85B7EB"><div style="position:absolute;bottom:0;left:0;right:0;height:70px;background:#97C459"></div><div style="position:absolute;top:22px;left:22px;width:38px;height:38px;border-radius:50%;background:#FAC775"></div></div>'
-        + '<svg viewBox="0 0 196 250" style="position:absolute;inset:0;width:100%;height:100%"><ellipse cx="98" cy="190" rx="52" ry="50" fill="#F0997B"/><circle cx="98" cy="110" r="46" fill="#F0997B"/><path d="M60 80 L66 42 L86 70 Z" fill="#D85A30"/><path d="M136 80 L130 42 L110 70 Z" fill="#D85A30"/><circle cx="82" cy="106" r="6" fill="#4A1B0C"/><circle cx="114" cy="106" r="6" fill="#4A1B0C"/><path d="M88 126 Q98 136 108 126" stroke="#4A1B0C" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'
+      w.innerHTML = phone(hdr(L.bh), '<div class="gs-stage chk" style="position:relative;height:250px;margin:0 8px;border-radius:12px;overflow:hidden;cursor:ew-resize;touch-action:none"><div class="gs-orig" style="position:absolute;inset:0;background:url(/img/st/before-scene.webp) center/cover"></div>'
+        + '<img src="/img/st/before-subject.webp" alt="" draggable="false" style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:104%;max-width:none;height:auto;pointer-events:none">'
         + '<div class="gs-bar" style="position:absolute;top:0;bottom:0;width:3px;background:#fff;left:50%;transform:translateX(-50%)"><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid #0F6E56;display:flex;align-items:center;justify-content:center;color:#0F6E56;font-size:14px">&#8596;</div></div>'
         + '<div style="position:absolute;top:8px;left:8px;font-size:11px;background:#fff;padding:2px 6px;border-radius:6px">' + esc(L.bb) + '</div><div style="position:absolute;top:8px;right:8px;font-size:11px;background:#0F6E56;color:#fff;padding:2px 6px;border-radius:6px">' + esc(L.ba) + '</div></div>'
         + '<div style="display:flex;justify-content:space-around;padding:12px 6px 6px;font-size:18px"><span style="color:#0F6E56;font-size:11px;font-weight:600">&#10024; ' + esc(L.au) + '</span><span>&#129529;</span><span>&#128396;</span><span>&#9986;</span></div>')
