@@ -4,12 +4,12 @@
   var ar = (document.documentElement.lang || 'en').toLowerCase().indexOf('ar') === 0;
   var T = ar ? {
     pick: 'اختر فيديو أو صورة', safe: 'مجاني، وملفك يبقى في جهازك', try: 'أو جرّب بمثال', drag: 'اسحب الإطار إلى اللحظة التي تعجبك', len: ['قصير', 'وسط', 'طويل'],
-    fill: 'مربع', whole: 'كامل', circle: 'دائرة', text: 'كتابة', ph: 'اكتب جملة قصيرة', upd: 'فوق أو تحت', make: 'اصنع الملصق', making: 'نصنع ملصقك…', ready: 'ملصقك جاهز!', tap: 'اضغط الملصق لتسمعه 🔊',
+    fill: 'مربع', whole: 'كامل', circle: 'دائرة', text: 'كتابة', ph: 'اكتب جملة قصيرة', upd: 'المكان', all: 'المقطع كامل داخل الملصق', pan: 'اسحب الصورة لتضبط مكانها', make: 'اصنع الملصق', making: 'نصنع ملصقك…', ready: 'ملصقك جاهز!', tap: 'اضغط الملصق لتسمعه 🔊',
     dl: 'حمّل الملصق', share: 'شارك', app: 'أضفه إلى واتساب بصوته', app0: 'أضفه إلى واتساب بضغطة', note: 'الملف المحمّل يتحرك بدون صوت. لإضافته بصوته، اختر المقطع نفسه في تطبيقنا المجاني لأندرويد.', note0: 'تطبيقنا المجاني لأندرويد يضيف الملصقات إلى واتساب مباشرة.', ios: 'الملف المحمّل يتحرك بدون صوت. تطبيقنا متوفر لأندرويد فقط.', ios0: 'تطبيقنا متوفر لأندرويد فقط.',
     again: 'اصنع ملصقاً آخر', back: 'رجوع', err: 'لم نستطع فتح هذا الملف. جرّب فيديو MP4 أو صورة أخرى.', fail: 'لم يكتمل الملصق على هذا الجهاز. جرّب مدة أقصر.', own: 'استخدم مقاطعك أو ما لديك إذن باستخدامه.', saved: 'تم حفظ الملصق في التنزيلات ✅', hi: 'شاهد هذا 😂', snd: 'الصوت', prev: 'أبكر قليلاً', next: 'بعدها قليلاً'
   } : {
     pick: 'Choose a video or photo', safe: 'Free, and your file stays on your device', try: 'or try an example', drag: 'Drag the frame to the moment you like', len: ['Short', 'Medium', 'Long'],
-    fill: 'Fill', whole: 'Whole', circle: 'Circle', text: 'Text', ph: 'Write a short line', upd: 'Top or bottom', make: 'Make my sticker', making: 'Making your sticker…', ready: 'Your sticker is ready!', tap: 'Tap the sticker to hear it 🔊',
+    fill: 'Fill', whole: 'Whole', circle: 'Circle', text: 'Text', ph: 'Write a short line', upd: 'Move', all: 'The whole clip is in your sticker', pan: 'Drag the picture to position it', make: 'Make my sticker', making: 'Making your sticker…', ready: 'Your sticker is ready!', tap: 'Tap the sticker to hear it 🔊',
     dl: 'Download sticker', share: 'Share', app: 'Add to WhatsApp with sound', app0: 'Add to WhatsApp in one tap', note: 'The downloaded file moves but has no sound. To add it with sound, pick the same clip in our free Android app.', note0: 'Our free Android app adds stickers straight to WhatsApp.', ios: 'The downloaded file moves but has no sound. Our app is for Android only.', ios0: 'Our app is for Android only.',
     again: 'Make another', back: 'Back', err: 'We could not open this file. Try an MP4 video or another photo.', fail: 'The sticker did not finish on this device. Try a shorter length.', own: 'Use your own clips, or ones you have permission to use.', saved: 'Sticker saved to your downloads ✅', hi: 'Look at this 😂', snd: 'Sound', prev: 'A little earlier', next: 'A little later'
   };
@@ -25,15 +25,15 @@
     + '#qm .qst .so{inset:auto auto 10px 10px;width:46px;height:46px;border-radius:50%;background:rgba(15,23,42,.72);color:#fff;font-size:20px}'
     + '#qm .tl{display:flex;gap:6px;align-items:center;direction:ltr}#qm .tl>button{flex:0 0 40px;height:60px;border-radius:14px;background:#EAF0FF;color:#1D4ED8;font-size:18px;padding:0}#qm .sp{position:relative;flex:1;min-width:0;height:60px;border-radius:14px;overflow:hidden;background:#CBD5E1;touch-action:none;cursor:grab}#qm .sp canvas{width:100%;height:100%;display:block}#qm .wi{position:absolute;top:0;bottom:0;left:0;border:4px solid #FACC15;border-radius:14px;box-shadow:0 0 0 999px rgba(15,23,42,.5)}#qm .wi:after{content:"";position:absolute;left:50%;top:50%;width:4px;height:22px;margin:-11px 0 0 -2px;border-radius:2px;background:#FACC15}'
     + '#qm .sg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;background:#F1F5F9;border-radius:16px;padding:5px}#qm .sg button{min-height:44px;border-radius:12px;background:none;color:#475569;font-size:15px;padding:4px}#qm .sg button.on{background:#fff;color:#1D4ED8;box-shadow:0 1px 5px rgba(15,23,42,.14)}'
-    + '#qm .tb{display:flex;flex-direction:column;gap:10px}#qm input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14px;border:2px solid #CBD5E1;background:#fff;color:#0F172A}#qm .cs{display:flex;gap:10px;align-items:center}#qm .cs button{width:40px;height:40px;border-radius:50%;border:3px solid #CBD5E1;padding:0}#qm .cs button.on{border-color:#2563EB;box-shadow:0 0 0 2px #fff inset}#qm .cs .ud{width:auto;height:40px;border:0;border-radius:12px;background:#EAF0FF;color:#1D4ED8;padding:0 14px;font-size:14px;margin-inline-start:auto}'
+    + '#qm .tb{display:flex;flex-direction:column;gap:10px}#qm input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14px;border:2px solid #CBD5E1;background:#fff;color:#0F172A}#qm .cs{display:flex;gap:10px;align-items:center}#qm .cs button{width:40px;height:40px;border-radius:50%;border:3px solid #CBD5E1;padding:0}#qm .cs button.on{border-color:#2563EB;box-shadow:0 0 0 2px #fff inset}#qm .cs .ud{width:auto;height:40px;border:0;border-radius:12px;background:#EAF0FF;color:#1D4ED8;padding:0 14px;font-size:14px;margin-inline-start:auto;white-space:nowrap}'
     + '#qm .pr{height:12px;border-radius:8px;background:#E2E8F0;overflow:hidden}#qm .pr b{display:block;height:100%;width:3%;background:#2563EB;transition:width .2s}'
     + '#qm .ch{background:#EFE7DC;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px}#qm .bu{align-self:flex-start;background:#fff;border-radius:16px;padding:9px 14px;font-size:15px}#qm .rs{align-self:flex-end;width:190px;height:190px;padding:0!important;background:none!important}#qm .rs img{width:100%;height:100%;display:block;object-fit:contain}#qm .r{font-weight:800;margin:0;text-align:center;font-size:24px}#qm .er{margin:0;text-align:center;color:#B91C1C;font-weight:700}@keyframes qmp{50%{transform:scale(1.03)}}#qm .pk i{animation:qmp 1.8s infinite}@media(prefers-reduced-motion:reduce){#qm .pk i{animation:none}}';
   var se = document.createElement('style'); se.textContent = css; document.head.appendChild(se);
   var EX = (root.dataset.ex || '').split(',').filter(Boolean);
   root.innerHTML = '<input type="file" accept="video/*,image/*" hidden>'
     + '<div class="cd" data-s="1"><button class="b pk" data-a="pick"><i aria-hidden="true">+</i>' + T.pick + '</button><p class="mu">🔒 ' + T.safe + '</p><p class="er" data-e hidden></p>' + (EX.length ? '<p class="mu"><b>' + T.try + '</b></p><div class="ex">' + EX.map(function (u, i) { return '<button data-x="' + i + '" aria-label="' + T.try + ' ' + (i + 1) + '"><video muted loop playsinline autoplay preload="metadata" src="' + u + '"></video></button>'; }).join('') + '</div>' : '') + '</div>'
-    + '<div class="cd" data-s="2" hidden><div class="qst"><video playsinline loop hidden></video><img alt="" hidden><canvas width="512" height="512"></canvas><button class="so" data-a="snd" aria-label="' + T.snd + '" hidden>🔊</button></div>'
-    + '<div data-v><p class="mu" style="margin-bottom:8px"><b>' + T.drag + '</b></p><div class="tl"><button data-n="-.25" aria-label="' + T.prev + '">◀</button><div class="sp" role="slider" tabindex="0" aria-label="' + T.drag + '"><canvas width="640" height="120"></canvas><div class="wi"></div></div><button data-n=".25" aria-label="' + T.next + '">▶</button></div><div class="sg" data-g="len" style="margin-top:10px">' + T.len.map(function (l, i) { return '<button data-i="' + i + '">' + l + '</button>'; }).join('') + '</div></div>'
+    + '<div class="cd" data-s="2" hidden><div class="qst"><video playsinline loop hidden></video><img alt="" hidden><canvas width="512" height="512"></canvas><button class="so" data-a="snd" aria-label="' + T.snd + '" hidden>🔊</button></div><p class="mu" data-pan style="font-size:14px">✋ ' + T.pan + '</p>'
+    + '<div data-v><p class="mu" style="margin-bottom:8px"><b data-h>' + T.drag + '</b></p><div class="tl"><button data-n="-.25" aria-label="' + T.prev + '">◀</button><div class="sp" role="slider" tabindex="0" aria-label="' + T.drag + '"><canvas width="640" height="120"></canvas><div class="wi"></div></div><button data-n=".25" aria-label="' + T.next + '">▶</button></div><div class="sg" data-g="len" style="margin-top:10px">' + T.len.map(function (l, i) { return '<button data-i="' + i + '">' + l + '</button>'; }).join('') + '</div></div>'
     + '<div class="sg" data-g="fit"><button data-i="0">' + T.fill + '</button><button data-i="1">' + T.whole + '</button><button data-i="2">' + T.circle + '</button><button data-a="text">✏️ ' + T.text + '</button></div>'
     + '<div class="tb" hidden><input type="text" maxlength="30" placeholder="' + T.ph + '" aria-label="' + T.ph + '"><div class="cs">' + COLORS.map(function (c, i) { return '<button data-c="' + i + '" style="background:' + c + '" aria-label="' + c + '"></button>'; }).join('') + '<button class="ud" data-a="ud">↕ ' + T.upd + '</button></div></div>'
     + '<p class="er" data-f hidden></p><button class="b" data-a="make">' + T.make + ' ✨</button><button class="b tx" data-a="back">' + T.back + '</button></div>'
@@ -42,7 +42,7 @@
     + '<p class="mu" style="margin-top:12px;font-size:14px">' + T.own + '</p>';
   var $ = function (s) { return root.querySelector(s); }, act = function (a) { return $('[data-a="' + a + '"]'); };
   var file = $('input[type=file]'), stage = $('.qst'), vid = $('.qst video'), im = $('.qst img'), ov = $('.qst canvas'), ox = ov.getContext('2d'), strip = $('.sp'), win = $('.wi'), txt = $('input[type=text]');
-  var S = { kind: '', dur: 0, start: 0, len: 1, fit: 0, col: 0, top: false, frames: null, blob: null, url: '', src: '', tok: 0, busy: false };
+  var S = { kind: '', dur: 0, start: 0, len: 1, fit: 0, col: 0, top: false, px: .5, py: .5, frames: null, blob: null, url: '', src: '', tok: 0, busy: false };
   function track(e) { try { (window.dataLayer = window.dataLayer || []).push({ event: e, tool: 'quick_maker' }); } catch (x) {} }
   function step(n) { root.querySelectorAll('[data-s]').forEach(function (d) { d.hidden = +d.dataset.s !== n; }); if (n !== 1 || root.dataset.moved) { root.dataset.moved = '1'; var y = root.getBoundingClientRect().top; if (y < 50 || y > innerHeight * .4) scrollBy({ top: y - 64, behavior: 'smooth' }); } root.querySelectorAll('.ex video').forEach(function (v) { if (n === 1) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); }); }
   function fail() { vid.pause(); vid.removeAttribute('src'); vid.load(); var e = $('[data-e]'); e.textContent = T.err; e.hidden = false; step(1); track('qm_error'); }
@@ -52,7 +52,7 @@
   async function seek(v, t) { if (Math.abs(v.currentTime - t) < .001 && v.readyState >= 2) return; var p = once(v, 'seeked', 4000); v.currentTime = t; await p; if (v.requestVideoFrameCallback) await Promise.race([new Promise(function (r) { v.requestVideoFrameCallback(r); }), wait(60)]); }
 
   async function open(f, isUrl) {
-    var tok = ++S.tok; $('[data-e]').hidden = true; $('[data-f]').hidden = true; if (S.src) URL.revokeObjectURL(S.src); S.src = ''; S.frames = null; S.start = 0; S.fit = 0; S.top = false; txt.value = ''; $('.tb').hidden = true; vid.pause();
+    var tok = ++S.tok; $('[data-e]').hidden = true; $('[data-f]').hidden = true; if (S.src) URL.revokeObjectURL(S.src); S.src = ''; S.frames = null; S.start = 0; S.fit = 0; S.top = false; S.px = S.py = .5; txt.value = ''; $('.tb').hidden = true; vid.pause();
     var type = isUrl ? 'video/mp4' : (f.type || ''), u = isUrl ? f : (S.src = URL.createObjectURL(f));
     try {
       if (/^image\//.test(type)) {
@@ -80,13 +80,15 @@
   function play() { try { vid.currentTime = S.start; } catch (e) {} vid.muted = false; var p = vid.play(); if (p) p.catch(function () { vid.muted = true; snd(); var q = vid.play(); if (q) q.catch(function () {}); }); snd(); }
   function snd() { act('snd').textContent = vid.muted ? '🔇' : '🔊'; }
   var ti = 0; (function tick() { requestAnimationFrame(tick); if (S.kind !== 'video' || S.busy || vid.paused && !vid.ended || $('[data-s="2"]').hidden && !S.hear) return; if (vid.ended || vid.currentTime >= S.start + L() - .03 || vid.currentTime < S.start - .3) { if (S.hear) { S.hear = false; vid.pause(); return; } var n = Date.now(); if (n - ti > 250) { ti = n; vid.currentTime = S.start; if (vid.ended || vid.paused) { var p = vid.play(); if (p) p.catch(function () {}); } } } })();
+  function dims() { return S.kind === 'video' ? [vid.videoWidth, vid.videoHeight] : [im.naturalWidth, im.naturalHeight]; }
   function ui() {
+    var D = dims(), sq = Math.abs(D[0] / D[1] - 1) < .03, can = S.fit !== 1 && !sq, pos = S.fit === 1 ? '50% 50%' : S.px * 100 + '% ' + S.py * 100 + '%'; vid.style.objectPosition = im.style.objectPosition = pos; $('[data-pan]').hidden = !can; stage.style.touchAction = !can ? 'auto' : D[0] > D[1] ? 'pan-y' : 'pan-x'; stage.style.cursor = can ? 'grab' : '';
     stage.className = 'qst' + (S.fit === 1 ? ' w' : S.fit === 2 ? ' c' : '');
     root.querySelectorAll('[data-g=fit] [data-i]').forEach(function (b) { b.classList.toggle('on', +b.dataset.i === S.fit); b.setAttribute('aria-pressed', +b.dataset.i === S.fit); });
     root.querySelectorAll('[data-g=len] button').forEach(function (b) { var i = +b.dataset.i; b.classList.toggle('on', i === S.len); b.setAttribute('aria-pressed', i === S.len); b.hidden = i > 0 && LENS[i - 1] >= S.dur; });
     root.querySelectorAll('[data-c]').forEach(function (b) { b.classList.toggle('on', +b.dataset.c === S.col); });
     act('text').classList.toggle('on', !$('.tb').hidden); ox.clearRect(0, 0, 512, 512); label(ox);
-    if (S.kind === 'video') { S.start = Math.max(0, Math.min(S.dur - L(), S.start)); var W = strip.clientWidth, w = Math.min(W, Math.max(54, W * L() / S.dur)), free = S.dur - L(); win.style.width = w + 'px'; win.style.transform = 'translateX(' + (free > .01 ? (W - w) * S.start / free : 0) + 'px)'; strip.setAttribute('aria-valuemin', 0); strip.setAttribute('aria-valuemax', Math.max(0, free).toFixed(1)); strip.setAttribute('aria-valuenow', S.start.toFixed(1)); }
+    if (S.kind === 'video') { S.start = Math.max(0, Math.min(S.dur - L(), S.start)); var W = strip.clientWidth, w = Math.min(W, Math.max(54, W * L() / S.dur)), free = S.dur - L(); win.style.width = w + 'px'; win.style.transform = 'translateX(' + (free > .01 ? (W - w) * S.start / free : 0) + 'px)'; $('[data-h]').textContent = free > .05 ? T.drag : T.all; $('[data-n="-.25"]').hidden = $('[data-n=".25"]').hidden = free <= .05; strip.setAttribute('aria-valuemin', 0); strip.setAttribute('aria-valuemax', Math.max(0, free).toFixed(1)); strip.setAttribute('aria-valuenow', S.start.toFixed(1)); }
   }
   function label(x) {
     var t = txt.value.trim(); if (!t) return; var fs = 76, f = function () { x.font = '900 ' + fs + 'px "Baloo Bhaijaan 2",system-ui,Tahoma,sans-serif'; }; f(); while (x.measureText(t).width > 460 && fs > 24) { fs -= 2; f(); }
@@ -98,6 +100,11 @@
   var sk = 0; function move(e) { if (dg === null) return; var r = strip.getBoundingClientRect(), W = r.width - win.offsetWidth; S.start = W > 1 ? Math.max(0, Math.min(1, (e.clientX - r.left - dg) / W)) * (S.dur - L()) : 0; ui(); if (Date.now() - sk > 70) { sk = Date.now(); vid.currentTime = S.start; } }
   strip.addEventListener('pointermove', move); ['pointerup', 'pointercancel'].forEach(function (n) { strip.addEventListener(n, function () { if (dg === null) return; dg = null; resume(); }); });
   strip.addEventListener('keydown', function (e) { var d = { ArrowLeft: -.25, ArrowRight: .25 }[e.key]; if (d) { e.preventDefault(); S.start += d; ui(); resume(); } });
+  // drag the picture to choose which part shows in the square or circle
+  var pn = null;
+  stage.addEventListener('pointerdown', function (e) { if (S.fit === 1 || e.target.closest('button')) return; pn = { x: e.clientX, y: e.clientY, px: S.px, py: S.py }; });
+  stage.addEventListener('pointermove', function (e) { if (!pn) return; var D = dims(), b = stage.clientWidth, k = Math.max(b / D[0], b / D[1]), ex = D[0] * k - b, ey = D[1] * k - b, c = function (v) { return Math.max(0, Math.min(1, v)); }; if (ex > 2) S.px = c(pn.px - (e.clientX - pn.x) / ex); if (ey > 2) S.py = c(pn.py - (e.clientY - pn.y) / ey); try { stage.setPointerCapture(e.pointerId); } catch (z) {} ui(); });
+  ['pointerup', 'pointercancel'].forEach(function (n) { stage.addEventListener(n, function () { pn = null; }); });
   function resume() { vid.currentTime = S.start; var p = vid.play(); if (p) p.catch(function () {}); }
   addEventListener('resize', function () { if (!$('[data-s="2"]').hidden) ui(); });
 
@@ -118,7 +125,7 @@
     return new Blob([new Uint8Array(cc('RIFF').concat(le(n + 4, 4), cc('WEBP')))].concat(parts), { type: 'image/webp' });
   }
   function paint(x, src, w, h) {
-    x.clearRect(0, 0, 512, 512); var s = (S.fit === 1 ? Math.min : Math.max)(512 / w, 512 / h); x.save(); if (S.fit === 2) { x.beginPath(); x.arc(256, 256, 256, 0, 7); x.clip(); } x.imageSmoothingQuality = 'high'; x.drawImage(src, (512 - w * s) / 2, (512 - h * s) / 2, w * s, h * s); x.restore(); label(x);
+    x.clearRect(0, 0, 512, 512); var s = (S.fit === 1 ? Math.min : Math.max)(512 / w, 512 / h); x.save(); if (S.fit === 2) { x.beginPath(); x.arc(256, 256, 256, 0, 7); x.clip(); } x.imageSmoothingQuality = 'high'; var fx = S.fit === 1 ? .5 : S.px, fy = S.fit === 1 ? .5 : S.py; x.drawImage(src, (512 - w * s) * fx, (512 - h * s) * fy, w * s, h * s); x.restore(); label(x);
   }
   async function make() {
     if (S.busy) return; S.busy = true; $('[data-f]').hidden = true; var bar = $('.pr b'), P = function (p) { bar.style.width = Math.max(3, p * 100) + '%'; }; P(0); vid.pause(); txt.blur(); step(3); var fr = [], keep = [];
