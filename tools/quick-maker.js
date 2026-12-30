@@ -14,8 +14,10 @@
     again: 'Make another', back: 'Back', err: 'We could not open this file. Try an MP4 video or another photo.', fail: 'The sticker did not finish on this device. Try a shorter length.', own: 'Use your own clips, or ones you have permission to use.', saved: 'Sticker saved to your downloads ✅', hi: 'Look at this 😂', snd: 'Sound', prev: 'A little earlier', next: 'A little later'
   };
   var SV = function (d) { return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="vertical-align:middle">' + d + '</svg>'; }, Q = window.QM;
+  var GIF = root.dataset.out === 'gif'; // data-out="gif": plain video to GIF converter, keeps the video's shape
   if (Q) T = { pick: Q.pick, safe: Q.safe, try: '', drag: Q.drag, len: ['2″', '4″', '6″'], fill: SV('<rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor"/>'), whole: SV('<rect x="2" y="7" width="20" height="10" rx="2"/>'), circle: SV('<circle cx="12" cy="12" r="9"/>'), text: '', ph: Q.ph, upd: '', all: '', pan: '↔', make: Q.make, making: Q.making, ready: Q.ready, tap: Q.tap + ' 🔊', dl: Q.dl, share: '', app: Q.app, app0: Q.app0, note: Q.n1 + ' ' + Q.n2, note0: '', ios: Q.n1, ios0: '', again: Q.pick, back: '←', err: Q.err, fail: Q.err, own: Q.own, saved: '✅', hi: '😂', snd: '🔊', prev: '−', next: '+' };
   var PLAY = root.dataset.play, IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var NAME = GIF ? 'gifsticker.gif' : 'sticker-gifsticker.webp';
   var LENS = [2, 4, 6], COLORS = ['#ffffff', '#ffd400', '#111111', '#ff5fa2'];
   var css = '#qm{direction:' + (rtl ? 'rtl' : 'ltr') + ';scroll-margin-top:60px;width:100%;max-width:440px;margin:0 auto;font-family:inherit}#qm *{box-sizing:border-box}#qm [hidden]{display:none!important}'
     + '#qm .cd{background:#fff;border-radius:26px;padding:18px;box-shadow:0 6px 28px rgba(15,23,42,.10);display:flex;flex-direction:column;gap:14px;color:#0F172A}'
@@ -54,7 +56,7 @@
   async function seek(v, t) { if (Math.abs(v.currentTime - t) < .001 && v.readyState >= 2) return; var p = once(v, 'seeked', 4000); v.currentTime = t; await p; if (v.requestVideoFrameCallback) await Promise.race([new Promise(function (r) { v.requestVideoFrameCallback(r); }), wait(60)]); }
 
   async function open(f, isUrl) {
-    var tok = ++S.tok; $('[data-e]').hidden = true; $('[data-f]').hidden = true; if (S.src) URL.revokeObjectURL(S.src); S.src = ''; S.frames = null; S.start = 0; S.fit = 0; S.top = false; S.px = S.py = .5; txt.value = ''; $('.tb').hidden = true; vid.pause();
+    var tok = ++S.tok; $('[data-e]').hidden = true; $('[data-f]').hidden = true; if (S.src) URL.revokeObjectURL(S.src); S.src = ''; S.frames = null; S.start = 0; S.fit = GIF ? 1 : 0; S.top = false; S.px = S.py = .5; txt.value = ''; $('.tb').hidden = true; vid.pause();
     var type = isUrl ? 'video/mp4' : (f.type || ''), u = isUrl ? f : (S.src = URL.createObjectURL(f));
     try {
       if (/^image\//.test(type)) {
@@ -83,18 +85,20 @@
   function snd() { act('snd').textContent = vid.muted ? '🔇' : '🔊'; }
   var ti = 0; (function tick() { requestAnimationFrame(tick); if (S.kind !== 'video' || S.busy || vid.paused && !vid.ended || $('[data-s="2"]').hidden && !S.hear) return; if (vid.ended || vid.currentTime >= S.start + L() - .03 || vid.currentTime < S.start - .3) { if (S.hear) { S.hear = false; vid.pause(); return; } var n = Date.now(); if (n - ti > 250) { ti = n; vid.currentTime = S.start; if (vid.ended || vid.paused) { var p = vid.play(); if (p) p.catch(function () {}); } } } })();
   function dims() { return S.kind === 'video' ? [vid.videoWidth, vid.videoHeight] : [im.naturalWidth, im.naturalHeight]; }
+  function high() { var D = dims(); return GIF && S.fit === 1 && D[0] ? Math.round(512 * Math.max(.4, Math.min(2.2, D[1] / D[0]))) : 512; }
   function ui() {
     var D = dims(), sq = Math.abs(D[0] / D[1] - 1) < .03, can = S.fit !== 1 && !sq, pos = S.fit === 1 ? '50% 50%' : S.px * 100 + '% ' + S.py * 100 + '%'; vid.style.objectPosition = im.style.objectPosition = pos; $('[data-pan]').hidden = !can; stage.style.touchAction = !can ? 'auto' : D[0] > D[1] ? 'pan-y' : 'pan-x'; stage.style.cursor = can ? 'grab' : '';
     stage.className = 'qst' + (S.fit === 1 ? ' w' : S.fit === 2 ? ' c' : '');
     root.querySelectorAll('[data-g=fit] [data-i]').forEach(function (b) { b.classList.toggle('on', +b.dataset.i === S.fit); b.setAttribute('aria-pressed', +b.dataset.i === S.fit); });
     root.querySelectorAll('[data-g=len] button').forEach(function (b) { var i = +b.dataset.i; b.classList.toggle('on', i === S.len); b.setAttribute('aria-pressed', i === S.len); b.hidden = i > 0 && LENS[i - 1] >= S.dur; });
     root.querySelectorAll('[data-c]').forEach(function (b) { b.classList.toggle('on', +b.dataset.c === S.col); });
-    act('text').classList.toggle('on', !$('.tb').hidden); ox.clearRect(0, 0, 512, 512); label(ox);
+    var H = high(); stage.style.aspectRatio = '512/' + H; stage.style.maxWidth = GIF && H > 600 ? '230px' : ''; if (ov.height !== H) ov.height = H;
+    act('text').classList.toggle('on', !$('.tb').hidden); ox.clearRect(0, 0, 512, H); label(ox, H);
     if (S.kind === 'video') { S.start = Math.max(0, Math.min(S.dur - L(), S.start)); var W = strip.clientWidth, w = Math.min(W, Math.max(54, W * L() / S.dur)), free = S.dur - L(); win.style.width = w + 'px'; win.style.transform = 'translateX(' + (free > .01 ? (W - w) * S.start / free : 0) + 'px)'; $('[data-h]').textContent = free > .05 ? T.drag : T.all; $('[data-h]').parentNode.hidden = !$('[data-h]').textContent; $('[data-n="-.25"]').hidden = $('[data-n=".25"]').hidden = free <= .05; strip.setAttribute('aria-valuemin', 0); strip.setAttribute('aria-valuemax', Math.max(0, free).toFixed(1)); strip.setAttribute('aria-valuenow', S.start.toFixed(1)); }
   }
-  function label(x) {
+  function label(x, H) {
     var t = txt.value.trim(); if (!t) return; var fs = 76, f = function () { x.font = '900 ' + fs + 'px "Baloo Bhaijaan 2",system-ui,Tahoma,sans-serif'; }; f(); while (x.measureText(t).width > 460 && fs > 24) { fs -= 2; f(); }
-    x.textAlign = 'center'; x.textBaseline = 'middle'; x.direction = /[\u0590-\u08ff]/.test(t) ? 'rtl' : 'ltr'; x.lineJoin = 'round'; x.lineWidth = fs / 4.5; x.strokeStyle = S.col === 2 ? '#fff' : '#111'; var y = S.top ? fs * .8 : 512 - fs * .75; x.strokeText(t, 256, y); x.fillStyle = COLORS[S.col]; x.fillText(t, 256, y);
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.direction = /[\u0590-\u08ff]/.test(t) ? 'rtl' : 'ltr'; x.lineJoin = 'round'; x.lineWidth = fs / 4.5; x.strokeStyle = S.col === 2 ? '#fff' : '#111'; var y = S.top ? fs * .8 : H - fs * .75; x.strokeText(t, 256, y); x.fillStyle = COLORS[S.col]; x.fillText(t, 256, y);
   }
   // strip dragging
   var dg = null;
@@ -126,20 +130,28 @@
     fr.forEach(function (f) { var b = body(f.d); add(cc('ANMF').concat(le(16 + b.n, 4), le(0, 3), le(0, 3), le(511, 3), le(511, 3), le(Math.round(f.t), 3), [2])); b.a.forEach(add); });
     return new Blob([new Uint8Array(cc('RIFF').concat(le(n + 4, 4), cc('WEBP')))].concat(parts), { type: 'image/webp' });
   }
+  async function togif(fr, H, P) {
+    var m = await import('/tools/gifenc/gifenc.js'), k = Math.min(1, 400 / Math.max(512, H)), w = Math.round(512 * k), h = Math.round(H * k), c = document.createElement('canvas'); c.width = w; c.height = h;
+    var x = c.getContext('2d', { willReadFrequently: true }), g = m.GIFEncoder(); x.imageSmoothingQuality = 'high';
+    for (var i = 0; i < fr.length; i++) { x.drawImage(fr[i].b, 0, 0, w, h); var d = x.getImageData(0, 0, w, h).data, p = m.quantize(d, 128), ix = m.applyPalette(d, p); g.writeFrame(ix, w, h, { palette: p, delay: Math.round(fr[i].t) }); P(.5 + .5 * (i + 1) / fr.length); await wait(0); }
+    g.finish(); return new Blob([g.bytes()], { type: 'image/gif' });
+  }
   function paint(x, src, w, h) {
-    x.clearRect(0, 0, 512, 512); var s = (S.fit === 1 ? Math.min : Math.max)(512 / w, 512 / h); x.save(); if (S.fit === 2) { x.beginPath(); x.arc(256, 256, 256, 0, 7); x.clip(); } x.imageSmoothingQuality = 'high'; var fx = S.fit === 1 ? .5 : S.px, fy = S.fit === 1 ? .5 : S.py; x.drawImage(src, (512 - w * s) * fx, (512 - h * s) * fy, w * s, h * s); x.restore(); label(x);
+    var H = x.canvas.height; x.clearRect(0, 0, 512, H); if (GIF) { x.fillStyle = '#fff'; x.fillRect(0, 0, 512, H); } var s = (S.fit === 1 ? Math.min : Math.max)(512 / w, H / h); x.save(); if (S.fit === 2) { x.beginPath(); x.arc(256, 256, 256, 0, 7); x.clip(); } x.imageSmoothingQuality = 'high'; var fx = S.fit === 1 ? .5 : S.px, fy = S.fit === 1 ? .5 : S.py; x.drawImage(src, (512 - w * s) * fx, (H - h * s) * fy, w * s, h * s); x.restore(); label(x, H);
   }
   async function make() {
     if (S.busy) return; S.busy = true; $('[data-f]').hidden = true; var bar = $('.pr b'), P = function (p) { bar.style.width = Math.max(3, p * 100) + '%'; }; P(0); vid.pause(); txt.blur(); step(3); var fr = [], keep = [];
     try {
-      var cv = document.createElement('canvas'); cv.width = cv.height = 512; var x = cv.getContext('2d', { willReadFrequently: true });
-      if (S.kind === 'photo') { paint(x, im, im.naturalWidth, im.naturalHeight); for (var q = .9; ; q -= .15) { var d = await webp(cv, q); if (d.length <= 100 * 1024 || q < .3) break; } S.blob = new Blob([d], { type: 'image/webp' }); }
+      var cv = document.createElement('canvas'); cv.width = 512; cv.height = high(); var x = cv.getContext('2d', { willReadFrequently: true });
+      if (GIF && S.kind === 'photo') { keep = [{ b: await createImageBitmap(im), t: 1000 }]; paint(x, im, im.naturalWidth, im.naturalHeight); keep[0].b.close(); keep[0].b = await createImageBitmap(cv); S.blob = await togif(keep, cv.height, P); }
+      else if (S.kind === 'photo') { paint(x, im, im.naturalWidth, im.naturalHeight); for (var q = .9; ; q -= .15) { var d = await webp(cv, q); if (d.length <= 100 * 1024 || q < .3) break; } S.blob = new Blob([d], { type: 'image/webp' }); }
       else {
         if (S.kind === 'gif') { for (var g = 0; g < S.frames.length; g++) { var fb = S.frames[g].b; paint(x, fb, fb.width, fb.height); keep.push({ b: await createImageBitmap(cv), t: S.frames[g].t }); P(.4 * g / S.frames.length); } }
         else { var len = L(), N = Math.max(2, Math.min(48, Math.round(len * 10))); for (var i = 0; i < N; i++) { await seek(vid, Math.min(S.dur - .04, S.start + len * i / N)); paint(x, vid, vid.videoWidth, vid.videoHeight); keep.push({ b: await createImageBitmap(cv), t: len * 1000 / N }); P(.5 * (i + 1) / N); } }
+        if (GIF) S.blob = await togif(keep, cv.height, P);
         // keep under 500 KB (WhatsApp limit for animated stickers): lower quality first, then fewer frames
         var plan = [[.6, 1], [.4, 1], [.25, 1], [.25, 2], [.12, 2], [.08, 3]], probe = keep.filter(function (_, i) { return i % Math.ceil(keep.length / 4) === 0; });
-        for (var k = 0; k < plan.length; k++) {
+        for (var k = 0; !GIF && k < plan.length; k++) {
           var est = 0; for (var pi = 0; pi < probe.length; pi++) { x.clearRect(0, 0, 512, 512); x.drawImage(probe[pi].b, 0, 0); est += (await webp(cv, plan[k][0])).length; } if (est / probe.length * keep.length / plan[k][1] > 540 * 1024 && k < plan.length - 1) continue;
           fr = []; for (var j = 0; j < keep.length; j += plan[k][1]) { x.clearRect(0, 0, 512, 512); x.drawImage(keep[j].b, 0, 0); var t = 0; for (var h = j; h < Math.min(keep.length, j + plan[k][1]); h++) t += keep[h].t; fr.push({ d: await webp(cv, plan[k][0]), t: t }); P(.5 + .5 * j / keep.length); }
           S.blob = mux(fr); if (S.blob.size <= 500 * 1024) break;
@@ -150,10 +162,10 @@
     S.busy = false;
   }
   function done() {
-    var v = S.kind === 'video', a = act('app'); $('[data-t]').hidden = !v; a.hidden = IOS; a.href = PLAY; a.textContent = '💬 ' + (v ? T.app : T.app0); $('[data-o]').textContent = IOS ? (v ? T.ios : T.ios0) : (v ? T.note : T.note0);
-    var ok = false; try { ok = !!(navigator.canShare && navigator.canShare({ files: [F()] })); } catch (e) {} act('share').hidden = !ok; step(4); track('qm_made');
+    var v = S.kind === 'video' && !GIF, a = act('app'); $('[data-t]').hidden = !v; a.hidden = IOS; a.href = PLAY; a.textContent = '💬 ' + (v ? T.app : T.app0); $('[data-o]').textContent = IOS ? (v ? T.ios : T.ios0) : (v ? T.note : T.note0);
+    var ok = false; try { ok = !!(navigator.canShare && navigator.canShare({ files: [F()] })); } catch (e) {} act('share').hidden = !ok; step(4); track(GIF ? 'gif_made' : 'qm_made');
   }
-  function F() { return new File([S.blob], 'sticker-gifsticker.webp', { type: 'image/webp' }); }
+  function F() { return new File([S.blob], NAME, { type: S.blob.type }); }
   root.addEventListener('click', function (e) {
     var b = e.target.closest('button,a.b'); if (!b || !root.contains(b)) return; var a = b.dataset.a;
     if (a === 'pick') file.click(); else if (b.dataset.x) open(EX[+b.dataset.x], true); else if (a === 'snd') { vid.muted = !vid.muted; snd(); }
@@ -161,8 +173,8 @@
     else if (a === 'text') { var t = $('.tb'); t.hidden = !t.hidden; if (t.hidden) txt.value = ''; ui(); if (!t.hidden) txt.focus(); }
     else if (b.dataset.i) { if (b.parentNode.dataset.g === 'len') { S.len = +b.dataset.i; ui(); resume(); } else { S.fit = +b.dataset.i; ui(); } }
     else if (a === 'make') make(); else if (a === 'back' || a === 'again') { S.tok++; vid.pause(); S.hear = false; step(1); }
-    else if (a === 'play' && S.kind === 'video') { S.hear = true; vid.muted = false; var im2 = $('.rs img'); im2.src = ''; im2.src = S.url; resume(); track('qm_listen'); }
-    else if (a === 'app') track('qm_app'); else if (a === 'dl') { var l = document.createElement('a'); l.href = S.url; l.download = 'sticker-gifsticker.webp'; document.body.appendChild(l); l.click(); l.remove(); b.textContent = T.saved; setTimeout(function () { b.textContent = '⬇️ ' + T.dl; }, 3500); track('qm_download'); }
+    else if (a === 'play' && S.kind === 'video' && !GIF) { S.hear = true; vid.muted = false; var im2 = $('.rs img'); im2.src = ''; im2.src = S.url; resume(); track('qm_listen'); }
+    else if (a === 'app') track('qm_app'); else if (a === 'dl') { var l = document.createElement('a'); l.href = S.url; l.download = NAME; document.body.appendChild(l); l.click(); l.remove(); b.textContent = T.saved; setTimeout(function () { b.textContent = '⬇️ ' + T.dl; }, 3500); track('qm_download'); }
     else if (a === 'share') { navigator.share({ files: [F()] }).then(function () { track('qm_share'); }).catch(function () {}); }
   });
   txt.addEventListener('input', ui); file.addEventListener('change', function () { var f = file.files[0]; file.value = ''; if (f) open(f, false); });
