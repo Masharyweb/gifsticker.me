@@ -129,7 +129,7 @@
   ta.value = t.def;
   function track(e, p) { try { (window.dataLayer = window.dataLayer || []).push({ event: e, tool: p || '' }); } catch (x) {} }
   var GROUPS = [['wa', '💬 ' + t.wa], ['ar', '✍️ ' + (t.g_ar || 'Arabic')], ['la', '🅰️ ' + (t.g_la || 'Fonts')], ['all', '✨ ' + (t.g_fr || 'Frames')]];
-  var openG = null;
+  var openG = host.dataset.open || null; // data-open="la": start on the font styles
   function render() {
     var s = ta.value.trim() || t.def, ar = isAr(s), seen = {}, html = '';
     if (openG === null || (openG === 'ar' && !ar) || (openG === 'la' && ar)) openG = 'wa';
