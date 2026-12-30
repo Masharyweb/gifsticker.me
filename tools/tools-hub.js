@@ -54,8 +54,10 @@
     if (push) { try { history.replaceState(null, '', '#' + k); } catch (e) {} track('tool_tab', k); }
   }
   root.querySelectorAll('[data-k]').forEach(function (b) { b.onclick = function () { show(b.dataset.k, true); }; });
-  var KS = ['sticker', 'whatsapp', 'fancy'], h0 = location.hash.slice(1);
-  show(ONLY || (KS.indexOf(h0) >= 0 ? h0 : (KS.indexOf(root.dataset.def) >= 0 ? root.dataset.def : 'sticker')), false);
+  // the quick sticker maker at the top of the page replaces the old sticker tab
+  var QMP = !!document.getElementById('qm'); if (QMP) { root.querySelector('[data-k=sticker]').remove(); root.querySelector('[data-p=sticker]').remove(); }
+  var KS = QMP ? ['whatsapp', 'fancy'] : ['sticker', 'whatsapp', 'fancy'], h0 = location.hash.slice(1);
+  show(ONLY || (KS.indexOf(h0) >= 0 ? h0 : (KS.indexOf(root.dataset.def) >= 0 ? root.dataset.def : KS[0])), false);
   window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (!ONLY && KS.indexOf(h) >= 0) show(h, false); });
   // WhatsApp link
   var msg = $('.m');
@@ -85,6 +87,6 @@
   // speed: load the heavy tools on the first interaction, not during page load
   var lt = 0; function loadTools() { if (lt) return; lt = 1;
     var fx = document.createElement('script'); fx.src = '/tools/fancy-text.js?v=4'; fx.defer = true; document.head.appendChild(fx);
-    var sm = document.createElement('script'); sm.src = '/tools/sticker-maker.js?v=6'; sm.defer = true; document.head.appendChild(sm); }
+    if (QMP) return; var sm = document.createElement('script'); sm.src = '/tools/sticker-maker.js?v=6'; sm.defer = true; document.head.appendChild(sm); }
   if (!ONLY) ['scroll', 'touchstart', 'mousemove', 'keydown', 'click', 'focusin'].forEach(function (e) { addEventListener(e, loadTools, { once: true, passive: true }); });
 })();
